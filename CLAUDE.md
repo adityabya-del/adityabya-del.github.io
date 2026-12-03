@@ -108,3 +108,9 @@ Safe to run twice.
 ## Live search on the /train/ page (28 Nov 2026)
 
 `tools/add_train_list_search.py --write` puts a "Search all trains" box (`<!--tsearch-start-->`) above the list of all trains on /train/index.html. It filters the list as the visitor types (number or name, any word order, no Enter). Re-run after any rebuild of /train/index.html; safe to run twice.
+
+## FAQ markup on train, station and route pages (3 Dec 2026)
+
+`tools/add_faq_schema.py --write` adds a visible "Questions about ..." section (`<!--faq-start-->`...`<!--faq-end-->`, right after the facts block) and FAQPage JSON-LD to every English /train/, /station/ and /route/ page (4,817 pages). Each answer is a paragraph already on the page (the `<!--uf-start-->` facts block), word for word, so the markup always matches visible text. Needs the facts block, so after any rebuild run it LAST, after add_unique_facts.py:
+   `python3 tools/add_faq_schema.py --write`
+Safe to run twice (replaces its own block).
