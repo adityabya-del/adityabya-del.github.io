@@ -129,6 +129,12 @@ h3{font-size:20px;font-weight:600;letter-spacing:-.01em}
 .hp-top b{font-size:13px;font-weight:600}.hp-top span{font-size:11px;color:#9a9aa3}
 .heropush p{margin:1px 0 0;font-size:12.5px;line-height:1.28;color:#f2f2f5}
 @keyframes pushin{from{transform:translateY(-130%);opacity:0}to{transform:none;opacity:1}}
+/* banner ad slots (home page only). Hidden until ADS.ENABLED is true and a slot id is set. */
+.adslot{display:none;max-width:728px;margin:34px auto;padding:10px 12px 12px;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 40px -26px rgba(11,16,48,.35);text-align:center}
+.adslot.on{display:block}
+.adslot .adlabel{display:block;font:600 11px/1 var(--font-body,Inter,system-ui,sans-serif);letter-spacing:.08em;text-transform:uppercase;color:#8D94B0;margin-bottom:8px}
+.adslot .adbox{min-height:100px;border-radius:14px;overflow:hidden;background:#F7F8FF}
+.adslot ins{display:block;min-height:100px}
 .float{position:absolute;display:flex;gap:12px;align-items:center;width:300px;padding:14px 16px;background:#fff;border-radius:20px;box-shadow:0 22px 50px -22px rgba(11,16,48,.35),0 0 0 1px rgba(227,231,245,.9);text-align:left;z-index:1;animation:drift .9s cubic-bezier(.2,.8,.2,1) both}
 .float .ico{flex:none;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-weight:700;font-size:13px;color:#fff;font-family:var(--font-head)}
 .float b{display:block;font-size:15px;color:var(--ink);line-height:1.25}
@@ -740,6 +746,7 @@ body.ck-noscroll{overflow:hidden}
   </div>
 </section>
 
+<aside class="adslot" data-ad="a" aria-label="Advertisement"><span class="adlabel">Advertisement</span><div class="adbox"></div></aside>
 <section class="dark" id="features" aria-labelledby="dark-h">
   <div class="wrap">
     <h2 id="dark-h">One app for the whole journey.</h2>
@@ -887,6 +894,7 @@ body.ck-noscroll{overflow:hidden}
   </div>
 </section>
 
+<aside class="adslot" data-ad="b" aria-label="Advertisement"><span class="adlabel">Advertisement</span><div class="adbox"></div></aside>
 <!-- rules and how it works: text sections (13 Dec: home page text rewrite) -->
 <style>
 .hx{padding:84px 0 24px}
@@ -1057,6 +1065,7 @@ body.ck-noscroll{overflow:hidden}
   </div>
 </section>
 
+<aside class="adslot" data-ad="c" aria-label="Advertisement"><span class="adlabel">Advertisement</span><div class="adbox"></div></aside>
 <section class="final" id="get-app">
   <div class="wrap">
     <h2>Your next train, made clear.</h2>
@@ -1867,6 +1876,30 @@ body.ck-noscroll{overflow:hidden}
   function top(){ var h = document.documentElement, p = h.style.scrollBehavior; h.style.scrollBehavior = 'auto'; window.scrollTo(0, 0); h.style.scrollBehavior = p; }
   top();
   window.addEventListener('load', function(){ top(); setTimeout(top, 250); });
+})();
+</script>
+<script>
+/* Banner ads (AdSense). Off for now: Google has not approved the site yet.
+   To switch on: set ENABLED to true and paste each AdSense display ad-unit id into SLOTS. */
+(function(){
+  var ADS = { ENABLED: false, CLIENT: 'ca-pub-8595461358711655', SLOTS: { a: '', b: '', c: '' } };
+  if (!ADS.ENABLED) return;
+  var nodes = document.querySelectorAll('.adslot[data-ad]'), used = [];
+  nodes.forEach(function(n){
+    var id = ADS.SLOTS[n.getAttribute('data-ad')]; if (!id) return;
+    var ins = document.createElement('ins'); ins.className = 'adsbygoogle';
+    ins.setAttribute('data-ad-client', ADS.CLIENT); ins.setAttribute('data-ad-slot', id);
+    ins.setAttribute('data-ad-format', 'auto'); ins.setAttribute('data-full-width-responsive', 'true');
+    n.querySelector('.adbox').appendChild(ins); n.classList.add('on'); used.push(ins);
+  });
+  if (!used.length) return;
+  function go(){
+    var s = document.createElement('script'); s.async = true; s.crossOrigin = 'anonymous';
+    s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + ADS.CLIENT;
+    s.onload = function(){ used.forEach(function(){ try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {} }); };
+    document.head.appendChild(s);
+  }
+  if ('requestIdleCallback' in window) requestIdleCallback(go, { timeout: 3000 }); else setTimeout(go, 1500);
 })();
 </script>
 <!-- Counter (start page only): total page views since analytics started. Hidden until the number loads. -->
