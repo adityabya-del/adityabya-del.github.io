@@ -122,6 +122,7 @@ h3{font-size:20px;font-weight:600;letter-spacing:-.01em}
 .tabbar span.on::before{background:var(--indigo)}
 
 /* notification cards */
+.heropush{position:absolute;left:-26px;top:78px;width:352px;height:auto;border-radius:18px;box-shadow:0 22px 40px -14px rgba(11,16,48,.6),0 0 0 1px rgba(255,255,255,.12);transform:rotate(-2deg);z-index:3}
 .float{position:absolute;display:flex;gap:12px;align-items:center;width:300px;padding:14px 16px;background:#fff;border-radius:20px;box-shadow:0 22px 50px -22px rgba(11,16,48,.35),0 0 0 1px rgba(227,231,245,.9);text-align:left;z-index:1;animation:drift .9s cubic-bezier(.2,.8,.2,1) both}
 .float .ico{flex:none;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-weight:700;font-size:13px;color:#fff;font-family:var(--font-head)}
 .float b{display:block;font-size:15px;color:var(--ink);line-height:1.25}
@@ -539,16 +540,15 @@ body.ck-noscroll{overflow:hidden}
     <div class="float f1"><div class="ico" style="background:var(--indigo)">S1</div><div><b>Coach S1 at Silchar</b><span>About a 3 min walk from the middle of the platform</span></div></div>
     <div class="float f2"><div class="ico" style="background:var(--coral)">45</div><div><b>Your berth is 45</b><span>Right Middle, middle of the coach</span></div></div>
     <div class="float f3"><div class="ico" style="background:var(--green)">CNF</div><div><b>Ticket confirmed</b><span>Coach S1, berth 45, Silchar to New Haflong</span></div></div>
-    <div class="float f4"><div class="ico" style="background:var(--indigo-deep)">1h</div><div><b>New Haflong is next</b><span>About 1 hour to go. Time to pack up.</span></div></div>
-
     <div class="phone">
       <div class="screen">
         <div class="notch"></div>
         <img src="shots/pnr.webp" alt="ClearBerth PNR status screen with a seat diagram and the passenger's berth highlighted" width="720" height="1484">
       </div>
+      <img class="heropush" src="shots/alert-arrival.webp" alt="ClearBerth Arrival Alert push notification: your train is about 1 hour from the station" width="800" height="192">
     </div>
   </div>
-  <p class="sample-cap">Screens from the app. The floating alert cards are illustrations.</p>
+  <p class="sample-cap">Screens and the alert push are from the app. The floating cards are illustrations.</p>
 </header>
 
 <!-- pick your journey: one card per custom store page -->
