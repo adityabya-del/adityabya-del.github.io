@@ -260,6 +260,9 @@ dl.kv dd{color:var(--ink);font-weight:600}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .duo .shotphone{width:100%;max-width:250px;border-radius:38px;padding:8px;margin:0}
 .duo .shotphone img{border-radius:31px}
+.duo .foodph{display:flex;flex-direction:column;gap:8px}
+.duo .foodph img:first-child{height:auto;flex:none;border-radius:31px 31px 12px 12px}
+.duo .foodph img.fw{margin-top:auto;padding:0;background:#000;border-radius:14px 14px 31px 31px;height:auto;width:100%}
 .screen>img{width:100%;height:100%;padding-top:30px;box-sizing:border-box;object-fit:cover;object-position:top;display:block;background:#F7F8FF}
 
 /* honest pricing */
@@ -792,7 +795,7 @@ body.ck-noscroll{overflow:hidden}
         </ul>
       </div>
       <div class="duo">
-        <figure class="shotphone"><img src="shots/food.webp" alt="ClearBerth Food tab: pick a state and see its best food, with Zomato and Swiggy ordering tips" width="720" height="1148" loading="lazy"></figure>
+        <figure class="shotphone foodph"><img src="shots/food.webp" alt="ClearBerth Food tab: pick a state and see its best food, with Zomato and Swiggy ordering tips" width="720" height="1148" loading="lazy"><img class="fw" src="shots/widget-onboard.webp" alt="ClearBerth live train widget on the lock screen: 485 kms to Gorakhpur Jn, platform 9" width="700" height="328" loading="lazy"></figure>
         <figure class="shotphone"><img src="shots/parcel.webp" alt="ClearBerth Parcel tab for tracking a parcel and finding parcel coaches" width="720" height="1484" loading="lazy"></figure>
       </div>
     </div>
