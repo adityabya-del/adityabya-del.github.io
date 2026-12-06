@@ -122,7 +122,8 @@ h3{font-size:20px;font-weight:600;letter-spacing:-.01em}
 .tabbar span.on::before{background:var(--indigo)}
 
 /* notification cards */
-.heropush{position:absolute;left:-26px;top:78px;width:352px;height:auto;border-radius:18px;box-shadow:0 22px 40px -14px rgba(11,16,48,.6),0 0 0 1px rgba(255,255,255,.12);transform:rotate(-2deg);z-index:3}
+.screen>img.heropush{position:absolute;left:8px;right:8px;top:46px;width:calc(100% - 16px);height:auto;padding:0;object-fit:fill;background:none;border-radius:22px;box-shadow:0 14px 28px -10px rgba(0,0,0,.55);z-index:4;animation:pushin .7s 1.1s cubic-bezier(.2,.9,.3,1) both}
+@keyframes pushin{from{transform:translateY(-130%);opacity:0}to{transform:none;opacity:1}}
 .float{position:absolute;display:flex;gap:12px;align-items:center;width:300px;padding:14px 16px;background:#fff;border-radius:20px;box-shadow:0 22px 50px -22px rgba(11,16,48,.35),0 0 0 1px rgba(227,231,245,.9);text-align:left;z-index:1;animation:drift .9s cubic-bezier(.2,.8,.2,1) both}
 .float .ico{flex:none;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-weight:700;font-size:13px;color:#fff;font-family:var(--font-head)}
 .float b{display:block;font-size:15px;color:var(--ink);line-height:1.25}
@@ -325,7 +326,7 @@ footer a:hover{color:#fff}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .float,.panel.show{animation:none}
+  .float,.panel.show,.heropush{animation:none}
   .result{transition:none}
 }
 
@@ -544,8 +545,8 @@ body.ck-noscroll{overflow:hidden}
       <div class="screen">
         <div class="notch"></div>
         <img src="shots/pnr.webp" alt="ClearBerth PNR status screen with a seat diagram and the passenger's berth highlighted" width="720" height="1484">
+        <img class="heropush" src="shots/alert-arrival.webp" alt="ClearBerth Arrival Alert push notification: your train is about 1 hour from the station" width="800" height="192">
       </div>
-      <img class="heropush" src="shots/alert-arrival.webp" alt="ClearBerth Arrival Alert push notification: your train is about 1 hour from the station" width="800" height="192">
     </div>
   </div>
   <p class="sample-cap">Screens and the alert push are from the app. The floating cards are illustrations.</p>
