@@ -114,3 +114,7 @@ Safe to run twice.
 `tools/add_faq_schema.py --write` adds a visible "Questions about ..." section (`<!--faq-start-->`...`<!--faq-end-->`, right after the facts block) and FAQPage JSON-LD to every English /train/, /station/ and /route/ page (4,817 pages). Each answer is a paragraph already on the page (the `<!--uf-start-->` facts block), word for word, so the markup always matches visible text. Needs the facts block, so after any rebuild run it LAST, after add_unique_facts.py:
    `python3 tools/add_faq_schema.py --write`
 Safe to run twice (replaces its own block).
+
+## Home page text rewrite (6 Dec 2026)
+
+After AdSense said "Low value content" again, /index.html was edited by hand (no generator): the repeated sample alert cards were reduced (the "Ticket confirmed, Coach S5, berth 34" card now appears once, in the hero), the "no banner ads" wording in the checker section was removed (ads are meant for the home page only), and three text sections were added before pricing: `#ticket-codes` (RAC, waitlist after chart, class and quota codes), `#booking-rules` (Tatkal times, 60-day window, monthly limits, refunds) and `#how-it-works` (PNR check timing, live alert cadence, stale-report rule, Book tab). The facts come from the guides and AGENTS.md. Keep ads off every page except the home page. If the home page is rebuilt, keep these sections.

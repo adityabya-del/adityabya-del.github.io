@@ -659,7 +659,7 @@ body.ck-noscroll{overflow:hidden}
     <div class="check-head">
       <span class="check-badge"><i></i>Live · try it now</span>
       <h2 id="check-h">Check it right now.</h2>
-      <p>PNR status, where your train is, and seats on any train. Free. A short ad plays first, and there are no banner ads. It is easier to see in the app.</p>
+      <p>PNR status, where your train is, and seats on any train. Free. A short ad plays first. It is easier to see in the app.</p>
     </div>
     <p class="check-hint"><b aria-hidden="true">&#8595;</b> Type your PNR or train number below and get the live answer <b aria-hidden="true">&#8595;</b></p>
     <div class="check-card">
@@ -745,7 +745,6 @@ body.ck-noscroll{overflow:hidden}
       <div class="glass">
         <div class="notif"><div class="ico" style="background:var(--indigo)">WL</div><div><b>Waitlist moved up</b><span>WL 12 to WL 4</span></div></div>
         <div class="notif"><div class="ico" style="background:var(--coral)">RAC</div><div><b>You are now RAC</b><span>RAC 3. A berth is close.</span></div></div>
-        <div class="notif"><div class="ico" style="background:var(--green)">CNF</div><div><b>Ticket confirmed</b><span>Coach S5, berth 34, Left Middle</span></div></div>
       </div>
     </div>
 
@@ -837,9 +836,8 @@ body.ck-noscroll{overflow:hidden}
         <p><a style="text-decoration:underline" href="/lock-screen-train-alerts/">How lock-screen alerts work</a></p>
     </div>
     <div class="visual">
-      <div class="notif" style="box-shadow:0 14px 30px -20px rgba(11,16,48,.4);border:1px solid var(--line)"><div class="ico" style="background:var(--coral)">+14</div><div><b>Your train is 14 minutes late</b><span>Leave for the station in 55 minutes.</span></div></div>
+      <div class="notif" style="box-shadow:0 14px 30px -20px rgba(11,16,48,.4);border:1px solid var(--line)"><div class="ico" style="background:var(--coral)">20m</div><div><b>Your station is next</b><span>About 20 minutes to go. Get your bags ready.</span></div></div>
       <div class="notif hi" style="box-shadow:0 14px 30px -20px rgba(11,16,48,.4);border:1px solid var(--line)"><div class="ico" style="background:var(--indigo)">हि</div><div><b>आपकी ट्रेन 14 मिनट देरी से है</b><span>स्टेशन के लिए 55 मिनट में निकलें।</span></div></div>
-      <div class="notif" style="box-shadow:0 14px 30px -20px rgba(11,16,48,.4);border:1px solid var(--line)"><div class="ico" style="background:var(--green)">CNF</div><div><b>Ticket confirmed</b><span>Coach S5, berth 34, Left Middle</span></div></div>
     </div>
   </div>
 </section>
@@ -859,6 +857,112 @@ body.ck-noscroll{overflow:hidden}
     <div class="visual">
       <figure class="shotphone"><img src="shots/book.webp" alt="ClearBerth Book tab with dates, classes and trains ranked by punctuality" width="720" height="1484" loading="lazy"></figure>
       <p class="shotcap">Book tab, from the app.</p>
+  </div>
+</section>
+
+<!-- rules and how it works: text sections (13 Dec: home page text rewrite) -->
+<style>
+.hx{padding:84px 0 24px}
+.hx h2{margin-bottom:12px}
+.hx .lead{margin-bottom:32px}
+.hx-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:18px}
+.hx-card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.hx-card h3{font-size:19px;margin-bottom:10px;color:var(--ink)}
+.hx-card p{margin:0 0 10px;font-size:16px}
+.hx-card p:last-child{margin-bottom:0}
+.hx-card a{text-decoration:underline;font-weight:600;color:var(--indigo-deep)}
+.hx-note{margin-top:22px;font-size:14px;color:#7A819E}
+.hx-alt{background:var(--mist);margin-top:60px;padding-bottom:84px}
+</style>
+
+<section class="hx" id="ticket-codes" aria-labelledby="hx1-h">
+  <div class="wrap">
+    <span class="chip"><i></i>Read your ticket</span>
+    <h2 id="hx1-h">What the letters on your ticket mean.</h2>
+    <p class="lead">A ticket is full of short codes. These are the ones that decide whether you can board, how you travel and what you get back if plans change. Each links to a guide that cites IRCTC and Ministry of Railways pages.</p>
+    <div class="hx-grid">
+      <article class="hx-card">
+        <h3>RAC: you can board</h3>
+        <p>RAC stands for Reservation Against Cancellation. An RAC passenger travels in the coach and may share a berth until a confirmed passenger cancels. In AC classes other than AC Chair Car, RAC passengers get a blanket and bedsheet, because bedroll charges are included in their fare.</p>
+        <p><a href="/guides/rac-ticket-meaning-rules/">RAC ticket rules</a></p>
+      </article>
+      <article class="hx-card">
+        <h3>Waitlist after the chart</h3>
+        <p>If an e-ticket is still on the waiting list when the chart is prepared, IRCTC drops it from the chart and cancels the booking. The holder is not allowed to board, and the refund is credited electronically after clerkage is deducted. Confirmed and RAC passengers keep their names on the chart.</p>
+        <p><a href="/guides/waitlisted-e-ticket-after-chart/">Waitlisted e-ticket rules</a></p>
+      </article>
+      <article class="hx-card">
+        <h3>Class codes</h3>
+        <p>IRCTC's Tatkal terms group the AC classes as 2A, 3A, CC, EC and 3E, and the non-AC classes as SL, FC and 2S. First Class Air-conditioned is written 1A. ClearBerth draws a different diagram for sleeper, AC and sitting classes.</p>
+        <p><a href="/guides/train-class-codes-explained/">Class codes explained</a></p>
+      </article>
+      <article class="hx-card">
+        <h3>Quota codes</h3>
+        <p>Berths on each train are split into quotas, and the code on your ticket shows which one you booked under. For example, Indian Railways lists SS as Female (above 45), Senior Citizen or travelling alone, and RE as railway staff on duty on that train.</p>
+        <p><a href="/guides/railway-quota-codes-explained/">Quota codes explained</a></p>
+      </article>
+    </div>
+    <p class="hx-note">Railway rules change. Each guide shows the date it was last checked, so confirm on IRCTC before you book or travel.</p>
+  </div>
+</section>
+
+<section class="hx hx-alt" id="booking-rules" aria-labelledby="hx2-h">
+  <div class="wrap">
+    <span class="chip coral"><i></i>Booking rules</span>
+    <h2 id="hx2-h">The booking rules people ask about most.</h2>
+    <p class="lead">When a ticket opens, how far ahead you can book and how many you can book. All three come from IRCTC and Ministry of Railways pages.</p>
+    <div class="hx-grid">
+      <article class="hx-card">
+        <h3>Tatkal opening times</h3>
+        <p>Tatkal opens one day before the train starts its journey, not counting the journey date. The day is counted from the train's originating station, even if you board later. AC classes open at 10:00 and non-AC classes at 11:00. Tatkal is allowed in every class except First AC and Executive Class.</p>
+        <p><a href="/guides/tatkal-ticket-booking-rules/">Tatkal booking rules</a></p>
+      </article>
+      <article class="hx-card">
+        <h3>The 60-day window</h3>
+        <p>Tickets can be booked up to 60 days ahead. Indian Railways cut the period from 120 days with effect from 1 November 2024, and the 60 days are counted excluding the date of the journey. Count back 60 days from your travel date to find your first booking day.</p>
+        <p><a href="/guides/advance-reservation-period-60-days/">The 60-day rule</a></p>
+      </article>
+      <article class="hx-card">
+        <h3>Monthly limits</h3>
+        <p>An IRCTC user can book 12 tickets a month, or 24 if the account is linked with Aadhaar. The guide also covers passengers per ticket and the booking hours.</p>
+        <p><a href="/guides/irctc-booking-limits-and-timings/">Booking limits and timings</a></p>
+      </article>
+      <article class="hx-card">
+        <h3>When the train is late or cancelled</h3>
+        <p>IRCTC publishes refund rules for cancelled, diverted and late trains, and lists the reasons for which a TDR can be filed, with the time limit for each.</p>
+        <p><a href="/guides/train-cancelled-diverted-late-refund-tdr/">Refund and TDR rules</a></p>
+      </article>
+    </div>
+    <p class="hx-note">There are more than 30 guides in all, from lower-berth rules to luggage allowance. <a href="/guides/" style="text-decoration:underline">See every guide</a>.</p>
+  </div>
+</section>
+
+<section class="hx" id="how-it-works" aria-labelledby="hx3-h">
+  <div class="wrap">
+    <span class="chip green"><i></i>Under the hood</span>
+    <h2 id="hx3-h">How ClearBerth checks your journey.</h2>
+    <p class="lead">What the app actually does between you buying an alert and the train reaching your station.</p>
+    <div class="hx-grid">
+      <article class="hx-card">
+        <h3>PNR alerts are timed, not constant</h3>
+        <p>ClearBerth checks your PNR once when you turn the alert on, then every 2 days, every day inside the last week, and more often in the last 24 hours and around chart preparation. You get a message only when the status changes. Checks stop when every passenger is confirmed or the train leaves.</p>
+        <p><a href="/lock-screen-train-alerts/#pnr-timing">The full PNR check schedule</a></p>
+      </article>
+      <article class="hx-card">
+        <h3>Live alerts start at the right time</h3>
+        <p>Journey alerts begin about three hours before your train is due to leave your boarding station, and refresh every 5 minutes in the last hour before boarding and before arrival. After the train departs, the app waits until about two hours before arrival, then updates every 30 minutes.</p>
+        <p>Arrival times use the station's own estimate for your stop. They are not worked out by adding today's delay to the timetable.</p>
+      </article>
+      <article class="hx-card">
+        <h3>Old position reports are brought forward</h3>
+        <p>If the last report from the train is 30 minutes old or more, later station times are only estimates and can drift. In that case ClearBerth shows the delay and sends milestone alerts 30 minutes early, never earlier than the timetable, so a stale report makes you get ready early, not late.</p>
+      </article>
+      <article class="hx-card">
+        <h3>Booking happens inside IRCTC</h3>
+        <p>In the Book tab ClearBerth finds trains, seats and waitlists. The ticket itself is booked on IRCTC. "Show confirmed seats only" checks three trains per tap. If your day has no confirmed seat, it lists trains with a confirmed seat on other days, and the class filter hides trains that have no reservable seat in that class, such as EMU and MEMU services.</p>
+        <p><a href="/#book">About the Book tab</a></p>
+      </article>
+    </div>
   </div>
 </section>
 
