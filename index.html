@@ -207,6 +207,25 @@ dl.kv dd{color:var(--ink);font-weight:600}
 .ticks li::before{content:"";flex:none;width:22px;height:22px;margin-top:2px;border-radius:50%;background:var(--indigo) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/14px no-repeat}
 .dark .ticks li::before{background-color:var(--coral)}
 .glass{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:22px;backdrop-filter:blur(8px)}
+
+.wcar{min-width:0}
+.wtrack{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:24px;outline-offset:4px}
+.wtrack::-webkit-scrollbar{display:none}
+.wcard{flex:0 0 100%;scroll-snap-align:center;box-sizing:border-box;border-radius:24px;padding:20px 20px 18px;color:#fff;font-family:var(--font-head);background:linear-gradient(160deg,var(--b) 0%,#000 78%)}
+.wcard.g{--b:#1A6138}.wcard.o{--b:#6B440D}.wcard.r{--b:#6B1A1A}
+.wh b{font-size:14px;font-weight:600;color:#fff}
+.wt{display:flex;justify-content:space-between;margin-top:14px}
+.wt strong{display:block;font-size:26px;line-height:1.1;font-weight:700}
+.wt small{display:block;font-size:13px;margin-top:4px;opacity:.9}.wr{text-align:right}
+.wk{position:relative;height:0;border-top:3px dotted var(--c);margin:26px 4px 20px}
+.wk span{position:absolute;top:-15px;font-size:22px;transform:translateX(-50%);filter:grayscale(1) brightness(2)}
+.wf{font-size:15px;font-weight:600;text-align:center}
+.wp{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:12px;opacity:.9;gap:8px}
+.wp em{font-style:normal;background:#FFCC00;color:#000;font-weight:700;border-radius:99px;padding:3px 10px;white-space:nowrap}
+.wdots{display:flex;justify-content:center;gap:8px;margin-top:14px}
+.wdots button{width:9px;height:9px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.35);cursor:pointer}
+.wdots button.on{background:#fff}
+.wnote{text-align:center;font-size:12px;color:rgba(255,255,255,.6);margin:8px 0 0}
 .notif{display:flex;gap:12px;align-items:center;padding:14px;border-radius:16px;background:#fff;color:var(--ink);margin-bottom:12px}
 .notif:last-child{margin-bottom:0}
 .notif .ico{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;font:700 12px var(--font-head)}
@@ -787,12 +806,7 @@ body.ck-noscroll{overflow:hidden}
           <li>A heads-up as the train gets close</li>
         </ul>
       </div>
-      <div class="glass">
-        <div style="display:flex;justify-content:space-between;color:#fff;font:600 17px var(--font-head)"><span>Train 12345</span><span style="color:var(--coral)">14 min late</span></div>
-        <div class="track"><i></i><em></em></div>
-        <div style="display:flex;justify-content:space-between;font-size:13px;color:#AFB7E3"><span>Departed</span><span>Your station</span></div>
-        <div class="kpis"><div><b>62 km</b><span>to your station</span></div><div><b>9:25 PM</b><span>expected arrival</span></div><div><b>9:11 PM</b><span>scheduled</span></div></div>
-      </div>
+      <div class="wcar" role="region" aria-roledescription="carousel" aria-label="Example live widgets: on time, delayed, late"><div class="wtrack" tabindex="0"><div class="wcard g" role="group" aria-label="On Time example"><div class="wh"><b>19725 KHA DAR AMR BHA EXP.</b></div><div class="wt"><div><strong style="color:#7CFBA2">CNB 07:25</strong><small style="color:#7CFBA2">On Time</small></div><div class="wr"><strong style="color:#7CFBA2">15:45 GKP</strong><small style="color:#7CFBA2">8 Oct</small></div></div><div class="wk" style="--c:#7CFBA2"><span style="left:38%">&#128646;</span></div><div class="wf"><span>485 kms to GORAKHPUR JN.</span></div><div class="wp"><span>KANPUR CENTRAL stoppage 5m</span><em>platform 9</em></div></div><div class="wcard o" role="group" aria-label="Delayed example"><div class="wh"><b>19725 KHA DAR AMR BHA EXP.</b></div><div class="wt"><div><strong style="color:#FFA52E">CNB 07:37</strong><small style="color:#FFA52E">Delayed</small></div><div class="wr"><strong style="color:#FFA52E">15:57 GKP</strong><small style="color:#FFA52E">12 min late</small></div></div><div class="wk" style="--c:#FFA52E"><span style="left:38%">&#128646;</span></div><div class="wf"><span>485 kms to GORAKHPUR JN.</span></div><div class="wp"><span>KANPUR CENTRAL stoppage 5m</span><em>platform 9</em></div></div><div class="wcard r" role="group" aria-label="Late example"><div class="wh"><b>19725 KHA DAR AMR BHA EXP.</b></div><div class="wt"><div><strong style="color:#FF0000">CNB 08:47</strong><small style="color:#FF0000">Late</small></div><div class="wr"><strong style="color:#FF0000">17:07 GKP</strong><small style="color:#FF0000">1h 22m late</small></div></div><div class="wk" style="--c:#FF0000"><span style="left:38%">&#128646;</span></div><div class="wf"><span>485 kms to GORAKHPUR JN.</span></div><div class="wp"><span>KANPUR CENTRAL stoppage 5m</span><em>platform 9</em></div></div></div><div class="wdots"><button type="button" aria-label="On time widget" class="on"></button><button type="button" aria-label="Delayed widget"></button><button type="button" aria-label="Late widget"></button></div><p class="wnote">Swipe to see on time, delayed and late (examples).</p></div>
     </div>
 
     <div class="panel" id="p3" role="tabpanel" aria-labelledby="t3" hidden>
@@ -1916,5 +1930,6 @@ body.ck-noscroll{overflow:hidden}
     }).catch(function(){});
 })();
 </script>
+<script>(function(){var t=document.querySelector('.wtrack');if(!t)return;var d=t.parentNode.querySelectorAll('.wdots button');function u(){var i=Math.round(t.scrollLeft/t.clientWidth);d.forEach(function(b,k){b.classList.toggle('on',k===i)})}t.addEventListener('scroll',u,{passive:true});d.forEach(function(b,k){b.addEventListener('click',function(){t.scrollTo({left:k*t.clientWidth,behavior:'smooth'})})})})();</script>
 </body>
 </html>
