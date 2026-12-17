@@ -667,7 +667,10 @@ body.ck-noscroll{overflow:hidden}
     // Google's public TEST rewarded unit. Replace with your own once Ad Manager is approved:
     // '/<your network code>/<your rewarded ad unit>'
     AD_UNIT: '/22639388115/rewarded_web_example',
-    AD_WAIT_MS: 4000
+    AD_WAIT_MS: 4000,
+    ADSENSE_CLIENT: 'ca-pub-8595461358711655',
+    ADSENSE_SLOT: '',   // paste the AdSense rewarded ad-unit slot id here to switch on
+    ADSENSE_TEST: false // true = test ads (not counted, not paid)
   };
   var STORES = { ios: 'https://apps.apple.com/in/app/clearberth/id6802574946', android: 'https://play.google.com/store/apps/details?id=com.aditya.clearberth' };
   var state = { credit: null, between: 0, klass: 0 }; // credit = the kind of check an ad was watched for
@@ -715,8 +718,43 @@ body.ck-noscroll{overflow:hidden}
     });
     return gptPromise;
   }
+    // /*adsense-rewarded*/ AdSense rewarded unit (beta). Same answers as playRewarded below.
+  function ensureAdsenseJs() {
+    if (document.querySelector('script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]')) return;
+    var s = document.createElement('script');
+    s.async = true; s.crossOrigin = 'anonymous';
+    s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + CFG.ADSENSE_CLIENT;
+    if (CFG.ADSENSE_TEST) s.setAttribute('data-adtest', 'on');
+    document.head.appendChild(s);
+  }
+  function playAdsense() {
+    return new Promise(function (resolve) {
+      var done = false, timer = null;
+      function finish(r) { if (done) return; done = true; clearTimeout(timer); resolve(r); }
+      timer = setTimeout(function () { finish('failopen'); }, CFG.AD_WAIT_MS);
+      try {
+        ensureAdsenseJs();
+        (window.adsbygoogle = window.adsbygoogle || []).push({ params: {
+          google_ad_slot: CFG.ADSENSE_SLOT,
+          google_ad_format: 'rewarded',
+          google_ad_loaded_callback: function (ad) {
+            if (!ad) return finish('failopen');
+            if (done) { try { if (ad.disposeAd) ad.disposeAd(); } catch (e) {} return; }
+            clearTimeout(timer);
+            try {
+              ad.show(function (result) {
+                var st = result && result.status;
+                finish(st === 'viewed' ? 'granted' : st === 'dismissed' ? 'closed' : 'failopen');
+              });
+            } catch (e) { finish('failopen'); }
+          }
+        } });
+      } catch (e) { finish('failopen'); }
+    });
+  }
   // Resolves 'granted' | 'closed' (closed before the reward) | 'failopen' (no ad within 4 s).
   function playRewarded() {
+    if (CFG.ADSENSE_SLOT) return playAdsense();
     return new Promise(function (resolve) {
       var done = false, shown = false, granted = false, slot = null, timer = null;
       function finish(r) { if (done) return; done = true; clearTimeout(timer); resolve(r); }
