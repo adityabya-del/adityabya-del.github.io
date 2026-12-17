@@ -117,10 +117,16 @@ Safe to run twice (replaces its own block).
 
 ## Home page text rewrite (6 Dec 2026)
 
-After AdSense said "Low value content" again, /index.html was edited by hand (no generator): the repeated sample alert cards were reduced (the "Ticket confirmed, Coach S5, berth 34" card now appears once, in the hero), the "no banner ads" wording in the checker section was removed (ads are meant for the home page only), and three text sections were added before pricing: `#ticket-codes` (RAC, waitlist after chart, class and quota codes), `#booking-rules` (Tatkal times, 60-day window, monthly limits, refunds) and `#how-it-works` (PNR check timing, live alert cadence, stale-report rule, Book tab). The facts come from the guides and AGENTS.md. Keep ads off every page except the home page. If the home page is rebuilt, keep these sections.
+After AdSense said "Low value content" again, /index.html was edited by hand (no generator): the repeated sample alert cards were reduced (the "Ticket confirmed, Coach S5, berth 34" card now appears once, in the hero), the "no banner ads" wording in the checker section was removed (ads are meant for the home page only), and three text sections were added before pricing: `#ticket-codes` (RAC, waitlist after chart, class and quota codes), `#booking-rules` (Tatkal times, 60-day window, monthly limits, refunds) and `#how-it-works` (PNR check timing, live alert cadence, stale-report rule, Book tab). The facts come from the guides and AGENTS.md. (Superseded on 17 Dec 2026: see "AdSense Auto ads on every page" below.) If the home page is rebuilt, keep these sections.
 
 ## Meta pixel on every page (16 Dec 2026)
 
 `tools/add_meta_pixel.py` adds the Meta pixel 2617764882043785 before </head> on every page, plus a StoreClick event when someone taps an App Store or Google Play link. The generators were NOT changed, so after any rebuild run:
    `python3 tools/add_meta_pixel.py --write`
 Safe to run twice (marker `<!--metapixel-->`).
+
+## AdSense Auto ads on every page (17 Dec 2026)
+
+AdSense was approved. On the owner's instruction ("if google wants to put ads on other pages then so be it") Auto ads were switched ON for clearberth.app in AdSense, which overrides the earlier "ads on the home page only" rule. `tools/add_adsense_auto.py` puts the AdSense script (ca-pub-8595461358711655, marker `<!--adsense-auto-->`) before </head> on every page, and makes the home page banners reuse it. The generators were NOT changed, so after any rebuild run:
+   `python3 tools/add_adsense_auto.py --write`
+Safe to run twice. The 3 manual banner units (slots 2889282866, 5978480631, 9718735893) stay on the home page. The rewarded gate still uses the test ad unit until the Ad Manager network (code 23412758096) is approved and a rewarded unit is made.
