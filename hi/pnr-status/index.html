@@ -338,6 +338,7 @@ footer a:hover{color:#fff}
 .ck-form .field input::placeholder{font-weight:500;color:#A4AAC4}
 .ck-out{margin-top:18px}
 .ck-out:empty{display:none}
+.ck-tsug{margin-top:6px}.ck-tsug button{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;margin-bottom:6px;font:500 15px var(--font-body);color:var(--ink);cursor:pointer}.ck-tsug button:hover{background:var(--mist)}
 .ck-msg{padding:14px 16px;border-radius:14px;background:var(--mist);color:var(--ink);font-size:15px}
 .ck-msg.err{background:var(--coral-tint)}
 .ck-load{display:flex;align-items:center;gap:10px;color:var(--text);font-size:15px}
@@ -546,8 +547,9 @@ body.ck-noscroll{overflow:hidden}
 
       <div class="check-panel" id="ck-live" role="tabpanel" aria-labelledby="ck-t-live" hidden>
         <form class="ck-form" id="ckLiveForm" novalidate>
-          <div class="field"><label for="ckTrain">Train number</label>
-            <input id="ckTrain" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="e.g. 12301"></div>
+          <div class="field"><label for="ckTrain">Train number or name</label>
+            <input id="ckTrain" inputmode="search" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" placeholder="e.g. 12301 or Rajdhani">
+            <div class="ck-tsug" id="ckTrainSug" role="listbox" aria-label="Matching trains"></div></div>
           <div class="field"><label for="ckStart">Train left its first station</label>
             <select id="ckStart"><option value="0">Today</option><option value="1">Yesterday</option><option value="2">2 days ago</option></select></div>
           <button class="btn btn-coral" type="submit">Track train</button>
@@ -1227,6 +1229,7 @@ body.ck-noscroll{overflow:hidden}
   $('ckLiveForm').addEventListener('submit', function (e) {
     e.preventDefault();
     var out = $('ckLiveOut'), no = $('ckTrain').value.replace(/\D/g, '');
+    if (/[a-z]/i.test($('ckTrain').value)) return msg(out, 'Tap your train in the list, or type its 5-digit number.', true);
     if (!/^\d{4,5}$/.test(no)) return msg(out, 'Enter a 5-digit train number.', true);
     run('live', 'GN', out, { action: 'live', trainNo: no, doj: ddmmyyyy(parseInt($('ckStart').value, 10) || 0) }, function (r) {
       var d = r.body;
@@ -1298,6 +1301,36 @@ body.ck-noscroll{overflow:hidden}
     return c;
   }
 
+  /*tname-search*/ (function () {
+    var inp = $('ckTrain'), box = $('ckTrainSug'), list = null, loading = false;
+    function load(cb) {
+      if (list) return cb();
+      if (loading) return;
+      loading = true;
+      fetch('/search-index.json').then(function (r) { return r.json(); }).then(function (d) { list = d.t || []; loading = false; cb(); }).catch(function () { loading = false; });
+    }
+    function show() {
+      while (box.firstChild) box.removeChild(box.firstChild);
+      var q = inp.value.trim().toLowerCase();
+      if (q.length < 2 || /^\d{5}$/.test(q)) return;
+      load(function () {
+        var words = q.split(/\s+/), n = 0;
+        while (box.firstChild) box.removeChild(box.firstChild);
+        for (var i = 0; i < list.length && n < 6; i++) {
+          var hay = list[i][0] + ' ' + list[i][1].toLowerCase();
+          if (words.every(function (w) { return hay.indexOf(w) > -1; })) {
+            var b = document.createElement('button'); b.type = 'button';
+            b.textContent = list[i][0] + ' · ' + list[i][1];
+            b.setAttribute('data-no', list[i][0]);
+            b.addEventListener('click', function () { inp.value = this.getAttribute('data-no'); while (box.firstChild) box.removeChild(box.firstChild); });
+            box.appendChild(b); n++;
+          }
+        }
+      });
+    }
+    inp.addEventListener('input', show);
+    inp.addEventListener('focus', function () { load(function () {}); });
+  })();
   /* a train page sends people here as /?train=12301 */
   try { var q = new URLSearchParams(location.search).get('train'); if (q && /^\d{4,5}$/.test(q)) { $('ckTrain').value = q; window.__ckTrain = q; } } catch (e) {}
   /* ---------- tabs ---------- */
