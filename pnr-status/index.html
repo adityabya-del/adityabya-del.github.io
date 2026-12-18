@@ -729,6 +729,7 @@ body.ck-noscroll{overflow:hidden}
     });
     return gptPromise;
   }
+  /*gpt-eager*/ setTimeout(function () { loadGpt().catch(function () {}); }, 1500); // lets Ad Manager auto ads (side rail) load
     // /*adsense-rewarded*/ AdSense rewarded unit (beta). Same answers as playRewarded below.
   function ensureAdsenseJs() {
     if (document.querySelector('script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]')) return;
