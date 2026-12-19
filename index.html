@@ -1273,7 +1273,7 @@ body.ck-noscroll{overflow:hidden}
    Rules mirror the app: an ad before each PNR and live check; seats: 2 free
    searches then an ad then 2 free, and per search 1 free class tap, then an ad
    before every further tap (19 Dec 2026: each tap costs about Rs0.06);
-   Tatkal never shows an ad; a failed check keeps the ad credit (retry is
+   Tatkal and Premium Tatkal follow the same rules (19 Dec 2026); a failed check keeps the ad credit (retry is
    free); if no ad is ready within 4 seconds the check goes ahead. No banners.
    Web ads cannot be verified by a server, so the server also limits each
    visitor per day (see the web-check function). */
@@ -1467,13 +1467,11 @@ body.ck-noscroll{overflow:hidden}
 
   // The ad rule for each kind of check.
   function needsAd(kind, quota) {
-    if (quota === 'TQ' || quota === 'PT') return false;        // Tatkal: never an ad
     if (kind === 'between') return state.between >= 2;
     if (kind === 'klass') return state.klass >= 1;            // 1 free class tap per search, then an ad before every tap
     return true;                                                // pnr, live
   }
   function bump(kind, usedCredit, quota) {
-    if (quota === 'TQ' || quota === 'PT') return;
     if (kind === 'pnr' || kind === 'live') return;
     if (kind === 'klass') { state.klass++; return; }           // after the free tap, every tap needs its own ad
     if (usedCredit) state[kind] = 0; else state[kind]++;
