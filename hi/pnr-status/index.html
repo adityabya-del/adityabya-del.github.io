@@ -769,13 +769,24 @@ body.ck-noscroll{overflow:hidden}
   function playRewarded() {
     if (CFG.ADSENSE_SLOT) return playAdsense();
     return new Promise(function (resolve) {
-      var done = false, shown = false, granted = false, slot = null, timer = null;
-      function finish(r) { if (done) return; done = true; clearTimeout(timer); resolve(r); }
+      var done = false, shown = false, granted = false, slot = null, timer = null, handlers = [];
+      // Every way out (closed, failed, timed out) destroys the slot and removes this
+      // call's listeners, so the next PNR or train check in the same visit asks for a fresh rewarded ad.
+      function cleanup() {
+        try {
+          var g = window.googletag;
+          if (g && g.pubads && g.pubads().removeEventListener) {
+            handlers.forEach(function (h) { try { g.pubads().removeEventListener(h[0], h[1]); } catch (x) {} });
+          }
+          handlers = [];
+          if (slot && g && g.destroySlots) g.destroySlots([slot]);
+        } catch (e) {}
+        slot = null;
+      }
+      function finish(r) { if (done) return; done = true; clearTimeout(timer); cleanup(); resolve(r); }
+      function listen(name, fn) { window.googletag.pubads().addEventListener(name, fn); handlers.push([name, fn]); }
       timer = setTimeout(function () {
-        if (!shown) {
-          try { if (slot) window.googletag.destroySlots([slot]); } catch (e) {}
-          finish('failopen');
-        }
+        if (!shown) finish('failopen');
       }, CFG.AD_WAIT_MS);
       loadGpt().then(function () {
         window.googletag.cmd.push(function () {
@@ -784,15 +795,14 @@ body.ck-noscroll{overflow:hidden}
             slot = g.defineOutOfPageSlot(CFG.AD_UNIT, g.enums.OutOfPageFormat.REWARDED);
             if (!slot) return finish('failopen');
             slot.addService(g.pubads());
-            g.pubads().addEventListener('rewardedSlotReady', function (e) {
+            listen('rewardedSlotReady', function (e) {
               if (e.slot !== slot || done) return;
               shown = true; clearTimeout(timer); e.makeRewardedVisible();
             });
-            g.pubads().addEventListener('rewardedSlotGranted', function (e) { if (e.slot === slot) granted = true; });
-            g.pubads().addEventListener('rewardedSlotClosed', function (e) {
+            listen('rewardedSlotGranted', function (e) { if (e.slot === slot) granted = true; });
+            listen('rewardedSlotClosed', function (e) {
               if (e.slot !== slot) return;
-              try { g.destroySlots([slot]); } catch (x) {}
-              finish(granted ? 'granted' : 'closed');
+              finish(granted ? 'granted' : 'closed'); // finish() runs destroySlots([slot])
             });
             g.enableServices(); g.display(slot);
           } catch (err) { finish('failopen'); }
