@@ -449,6 +449,7 @@ footer a:hover{color:#fff}
 .ck-classes{display:flex;flex-wrap:wrap;gap:8px}
 .ck-classes button{padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:600 14px var(--font-body);cursor:pointer}
 .ck-classes button:hover,.ck-classes button[aria-pressed="true"]{border-color:var(--indigo);color:var(--indigo)}
+.ck-fare{margin:14px 0 0;font-size:15px;color:var(--text)}.ck-fare b{color:var(--ink);font-size:17px}
 .ck-cal{margin-top:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .ck-cal div{padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;font-size:13px}
 .ck-cal b{display:block;color:var(--ink);font-size:13px;margin-bottom:4px}
@@ -1895,6 +1896,7 @@ body.ck-noscroll{overflow:hidden}
           var d = r.body;
           if (r.status === 200 && d && Array.isArray(d.calendar)) {
             clear(cal); var g = el('div', 'ck-cal');
+            if (typeof d.fare === 'number' && d.fare > 0) { var fp = el('p', 'ck-fare'); fp.appendChild(document.createTextNode('Fare ')); fp.appendChild(el('b', null, '\u20b9' + d.fare.toLocaleString('en-IN') + '++')); cal.appendChild(fp); } // same as the app
             d.calendar.forEach(function (day) {
               var cell = el('div'); cell.appendChild(el('b', null, day.date)); cell.appendChild(chipFor(day.status)); g.appendChild(cell);
             });
