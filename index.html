@@ -378,6 +378,7 @@ footer a:hover{color:#fff}
 .ck-form{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end}
 .ck-form-seats{grid-template-columns:repeat(2,1fr)}
 .ck-form-seats .btn{grid-column:1/-1}
+.ck-irctc{margin-top:14px;padding:11px 20px;font-size:15px;text-decoration:none}
 .ck-form .field input,.ck-form .field select{border:0;outline:0;background:none;width:100%;padding:2px 0;font:600 18px var(--font-head);letter-spacing:0;color:var(--ink)}
 .ck-form .field input::placeholder{font-weight:500;color:#A4AAC4}
 
@@ -1907,6 +1908,8 @@ body.ck-noscroll{overflow:hidden}
       bar.appendChild(b);
     });
     c.appendChild(bar); c.appendChild(cal);
+    var bk = el('a', 'btn btn-primary ck-irctc', 'Book on IRCTC \u2197'); bk.href = 'https://www.irctc.co.in/nget/train-search'; bk.target = '_blank'; bk.rel = 'noopener';
+    c.appendChild(bk);
     return c;
   }
 
