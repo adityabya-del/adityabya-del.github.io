@@ -4,7 +4,7 @@ store badges.
 - Every page: the ClearBerth logo <img> gets srcset (icon-96.png for small screens), the
   Google Play / App Store badges get width + height (and Google Play a 300px srcset copy).
 - Home page: book / pnr / lock-live-onboard / pnr-notif screenshots get srcset with
-  smaller copies (shots/*-560.webp, -600, -360).
+  smaller copies (shots/*-320/-560.webp etc., see HOME).
   python3 tools/optimize_images.py --write      (safe to run twice)
 """
 import glob, os, re, sys
@@ -38,18 +38,19 @@ def fix_img(tag):
         extra += 'width="%d" ' % ww
     return tag.replace('<img ', '<img ' + extra, 1)
 
-HOME = [('book.webp', 'book-560.webp', 560, 720), ('pnr.webp', 'pnr-560.webp', 560, 720),
-        ('lock-live-onboard.webp', 'lock-live-onboard-600.webp', 600, 900), ('pnr-notif.webp', 'pnr-notif-360.webp', 360, 900)]
+HOME = {'book.webp': ('book-320.webp 320w, shots/book-560.webp 560w, shots/book.webp 720w', '312px'),
+        'pnr.webp': ('pnr-320.webp 320w, shots/pnr-560.webp 560w, shots/pnr.webp 720w', '312px'),
+        'lock-live-onboard.webp': ('lock-live-onboard-360.webp 360w, shots/lock-live-onboard-600.webp 600w, shots/lock-live-onboard.webp 900w', '340px'),
+        'pnr-notif.webp': ('pnr-notif-220.webp 220w, shots/pnr-notif-360.webp 360w, shots/pnr-notif.webp 900w', '201px')}
 
 def fix_home(s):
     def rep(m):
         tag = m.group(0)
         if 'srcset=' in tag:
             return tag
-        for big, small, ws, wb in HOME:
+        for big, (ss, sz) in HOME.items():
             if 'src="shots/%s"' % big in tag:
-                w = re.search(r'width="(\d+)"', tag)
-                return tag.replace('<img ', '<img srcset="shots/%s %dw, shots/%s %dw" sizes="(max-width: 600px) 80vw, 340px" ' % (small, ws, big, wb), 1)
+                return tag.replace('<img ', '<img srcset="shots/%s" sizes="%s" ' % (ss, sz), 1)
         return tag
     return re.sub(r'<img [^>]*>', rep, s)
 
