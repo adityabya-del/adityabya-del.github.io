@@ -15,6 +15,9 @@ import glob, html, os, re, sys, json
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGES = 4
+# Owner's photos (26 Dec 2026), one per page, with a generic name written on the station board.
+PHOTOS = [('modern', 'A modern railway station'), ('classic', 'A classic railway station'),
+          ('hilltown', 'A hill town railway station'), ('tier3', 'A tier three city railway station')]
 e = html.escape
 
 
@@ -92,11 +95,14 @@ def main():
         h = re.sub(r'<meta property="og:title" content="[^"]*">', '<meta property="og:title" content="%s">' % e(T), h)
         h = re.sub(r'<meta property="og:description" content="[^"]*">', '<meta property="og:description" content="%s">' % e(D), h)
         h = re.sub(r'<meta property="og:url" content="[^"]*">', '<meta property="og:url" content="%s">' % U, h)
-        h += '<style>.ms{list-style:none;padding:0;display:grid;gap:10px;margin:22px 0}.ms li{line-height:1.55}.ms a{text-decoration:underline}.pg{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}.pg a,.pg b{border:1.5px solid var(--line,#E3E7F5);border-radius:999px;padding:6px 14px;font-size:14px}</style>'
+        h += '<style>.ms{list-style:none;padding:0;display:grid;gap:10px;margin:22px 0}.ms li{line-height:1.55}.ms a{text-decoration:underline}figure.sph{margin:18px 0}figure.sph img{width:100%;height:auto;border-radius:16px;display:block}.pg{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}.pg a,.pg b{border:1.5px solid var(--line,#E3E7F5);border-radius:999px;padding:6px 14px;font-size:14px}</style>'
         pg = '<div class="pg">' + ''.join(('<b>%d</b>' % j) if j == i else '<a href="/stations/more-%d/">%d</a>' % (j, j) for j in range(1, PAGES + 1)) + '</div>'
+        ph, alt = PHOTOS[(i - 1) % len(PHOTOS)]
+        fig = ('<figure class="sph"><img src="/shots/station-%s.webp" srcset="/shots/station-%s-640.webp 640w, /shots/station-%s.webp 1344w" '
+               'sizes="(max-width: 900px) 92vw, 820px" width="1344" height="756" alt="%s" loading="eager"></figure>') % (ph, ph, ph, alt)
         body = ('</head>\n<body><div class="wrap art">\n%s\n<p class="crumb"><a href="/">ClearBerth</a> / <a href="/train/">Trains</a> / Smaller stations %d</p>\n'
                 '<h1>Smaller stations: %s to %s</h1>\n<p class="lead">%d smaller stations, A to Z. Each line names the two nearest larger stations it lies between on a train route in our timetables, and the distance from the nearer one.</p>\n'
-                '%s<ul class="ms">%s</ul>%s\n</div>\n%s%s</body></html>\n') % (top, i, e(first), e(last), len(ch), pg, ''.join(line(c, best[c]) for c in ch), pg, foot, tail)
+                '%s%s<ul class="ms">%s</ul>%s\n</div>\n%s%s</body></html>\n') % (top, i, e(first), e(last), len(ch), fig, pg, ''.join(line(c, best[c]) for c in ch), pg, foot, tail)
         if write:
             d = os.path.join(ROOT, 'stations', 'more-%d' % i)
             os.makedirs(d, exist_ok=True)
