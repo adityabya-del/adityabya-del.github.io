@@ -136,3 +136,7 @@ Safe to run twice. The 3 manual banner units (slots 2889282866, 5978480631, 9718
 /how-to-videos/ embeds the owner's YouTube how-to videos (Tatkal, Premium Tatkal, Ladies quota, Senior citizen lower berth). `tools/add_video_popup.py` puts a small card at the bottom of every page (`<!--vidpop-->`) pointing to that page, shown on arrival once per visit (not on /how-to-videos/ itself; Hindi text on lang="hi" pages). The generators were NOT changed, so after any rebuild run:
    `python3 tools/add_video_popup.py --write`
 Safe to run twice. To add a video, add an iframe card to how-to-videos/index.html (and its ld+json entry).
+
+## Lighthouse fixes (26 Dec 2026)
+
+`tools/optimize_images.py --write` adds srcset (smaller copies shots/icon-96.png, google-play-badge-300.png, and on the home page book-560 / pnr-560 / lock-live-onboard-600 / pnr-notif-360 .webp) and width/height on the store badges, on every page. Re-run after any rebuild (safe to run twice). On /index.html (by hand): darker text colours for contrast (#5C6382 for grey notes, #B33417 coral chip text, #CF3A18 coral buttons and active checker tab, #D10000 red icon), footer h5 -> h2 and finder h6 -> h3 (marked data-fh, same look), and the "Get the app" link moved out of the Journey stages tablist. The pop-up button is #CF3A18 too (tools/add_video_popup.py).

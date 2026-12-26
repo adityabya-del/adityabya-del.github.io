@@ -60,7 +60,7 @@ h3{font-size:20px;font-weight:600;letter-spacing:-.01em}
 .lead{font-size:clamp(17px,1.6vw,20px);max-width:60ch}
 .chip{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;font-weight:600;font-size:14px;background:var(--indigo-tint);color:var(--indigo)}
 .chip i{width:8px;height:8px;border-radius:50%;background:currentColor}
-.chip.coral{background:var(--coral-tint);color:#D6431F}
+.chip.coral{background:var(--coral-tint);color:#B33417}
 .chip.green{background:#E3F6EB;color:#117A3F}
 
 /* buttons */
@@ -68,8 +68,8 @@ h3{font-size:20px;font-weight:600;letter-spacing:-.01em}
 .btn:active{transform:scale(.98)}
 .btn-primary{background:var(--indigo);color:#fff;box-shadow:0 10px 24px -8px rgba(54,84,255,.55)}
 .btn-primary:hover{background:var(--indigo-deep)}
-.btn-coral{background:var(--coral);color:#fff;box-shadow:0 10px 24px -8px rgba(255,107,74,.6)}
-.btn-coral:hover{background:#F25A38}
+.btn-coral{background:#CF3A18;color:#fff;box-shadow:0 10px 24px -8px rgba(255,107,74,.6)}
+.btn-coral:hover{background:#B9321A}
 .btn-ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
 .btn-ghost:hover{border-color:var(--indigo);color:var(--indigo)}
 .store{display:inline-flex;align-items:center;gap:12px;background:#000;color:#fff;padding:10px 20px 10px 16px;border-radius:14px;border:1px solid #333;min-width:178px;transition:transform .15s}
@@ -108,14 +108,14 @@ h3{font-size:20px;font-weight:600;letter-spacing:-.01em}
 .sbar{display:flex;justify-content:space-between;padding:14px 24px 0;font-size:12px;font-weight:600;color:var(--ink)}
 .app-head{padding:20px 18px 8px}
 .app-head h4{font-family:var(--font-head);font-size:22px;color:var(--ink);letter-spacing:-.02em}
-.app-head p{font-size:12px;color:#7A819E}
+.app-head p{font-size:12px;color:#5C6382}
 .pnr-card{margin:8px 14px;background:#fff;border-radius:18px;padding:14px;border:1px solid var(--line);box-shadow:0 8px 20px -14px rgba(11,16,48,.4)}
 .pnr-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
 .pnr-top b{font-size:13px;color:var(--ink)}
 .pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:700;background:#E3F6EB;color:#117A3F}
-.pnr-meta{display:flex;gap:16px;font-size:11px;color:#7A819E;margin-bottom:12px}
+.pnr-meta{display:flex;gap:16px;font-size:11px;color:#5C6382;margin-bottom:12px}
 .pnr-meta b{display:block;font-size:13px;color:var(--ink)}
-.screen .tabbar{margin-top:auto;display:flex;justify-content:space-around;padding:10px 6px 16px;background:#fff;border-top:1px solid var(--line);font-size:10px;font-weight:600;color:#8D94B0}
+.screen .tabbar{margin-top:auto;display:flex;justify-content:space-around;padding:10px 6px 16px;background:#fff;border-top:1px solid var(--line);font-size:10px;font-weight:600;color:#5C6382}
 .tabbar span{display:flex;flex-direction:column;align-items:center;gap:4px}
 .tabbar span::before{content:"";width:18px;height:18px;border-radius:6px;background:#D7DCF3}
 .tabbar span.on{color:var(--indigo)}
@@ -132,7 +132,7 @@ h3{font-size:20px;font-weight:600;letter-spacing:-.01em}
 /* banner ad slots (home page only). Hidden until ADS.ENABLED is true and a slot id is set. */
 .adslot{display:none;max-width:728px;margin:34px auto;padding:10px 12px 12px;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 40px -26px rgba(11,16,48,.35);text-align:center}
 .adslot.on{display:block}
-.adslot .adlabel{display:block;font:600 11px/1 var(--font-body,Inter,system-ui,sans-serif);letter-spacing:.08em;text-transform:uppercase;color:#8D94B0;margin-bottom:8px}
+.adslot .adlabel{display:block;font:600 11px/1 var(--font-body,Inter,system-ui,sans-serif);letter-spacing:.08em;text-transform:uppercase;color:#5C6382;margin-bottom:8px}
 .adslot .adbox{min-height:100px;border-radius:14px;overflow:hidden;background:#F7F8FF}
 .adslot ins{display:block;min-height:100px}
 .float{position:absolute;display:flex;gap:12px;align-items:center;width:300px;padding:14px 16px;background:#fff;border-radius:20px;box-shadow:0 22px 50px -22px rgba(11,16,48,.35),0 0 0 1px rgba(227,231,245,.9);text-align:left;z-index:1;animation:drift .9s cubic-bezier(.2,.8,.2,1) both}
@@ -144,20 +144,20 @@ h3{font-size:20px;font-weight:600;letter-spacing:-.01em}
 .f3{right:calc(50% - 520px);top:120px;animation-delay:.45s}
 .f4{right:calc(50% - 480px);top:380px;animation-delay:.6s}
 @keyframes drift{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
-.sample-cap{font-size:13px;color:#7A819E;text-align:center;padding:14px 0 0}
+.sample-cap{font-size:13px;color:#5C6382;text-align:center;padding:14px 0 0}
 
 /* berth diagram */
 .bay-wrap{display:flex;gap:8px;align-items:stretch}
 .bay{display:grid;grid-template-columns:1fr 1fr 12px 1fr;grid-template-rows:repeat(3,1fr);gap:5px;flex:1}
 .b{display:grid;place-items:center;border-radius:8px;background:var(--indigo-tint);border:1.5px solid #C5CFFF;color:var(--indigo-deep);font-weight:600;font-size:12px;min-height:34px;font-family:var(--font-head)}
-.b.me{background:var(--coral);border-color:var(--coral);color:#fff;box-shadow:0 8px 18px -6px rgba(255,107,74,.7)}
+.b.me{background:#CF3A18;border-color:#CF3A18;color:#fff;box-shadow:0 8px 18px -6px rgba(255,107,74,.7)}
 .b.side{background:#EEF0FA;border-color:#D8DCF0;color:#6D749A}
 .b.gap{background:none;border:0}
 .bay.lg .b{min-height:54px;font-size:15px;border-radius:12px}
 .bay.sm{gap:3px;grid-template-columns:1fr 1fr 5px 1fr}
 .bay.sm .b{min-height:18px;font-size:0;border-radius:4px;border-width:1px}
-.rowlabels{display:grid;grid-template-rows:repeat(3,1fr);gap:5px;font-size:12px;color:#7A819E;font-weight:500;text-align:right;align-items:center}
-.collabels{display:grid;grid-template-columns:1fr 1fr 12px 1fr;gap:5px;font-size:12px;color:#7A819E;font-weight:500;text-align:center;margin-bottom:6px}
+.rowlabels{display:grid;grid-template-rows:repeat(3,1fr);gap:5px;font-size:12px;color:#5C6382;font-weight:500;text-align:right;align-items:center}
+.collabels{display:grid;grid-template-columns:1fr 1fr 12px 1fr;gap:5px;font-size:12px;color:#5C6382;font-weight:500;text-align:center;margin-bottom:6px}
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;margin-top:14px;color:var(--text)}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px;background:var(--indigo-tint);border:1.5px solid #C5CFFF}
 .legend i.me{background:var(--coral);border-color:var(--coral)}
@@ -172,10 +172,10 @@ h3{font-size:20px;font-weight:600;letter-spacing:-.01em}
 .try-form{display:grid;grid-template-columns:1fr auto;gap:14px}
 .field{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:10px 18px;display:flex;flex-direction:column}
 .field:focus-within{border-color:var(--indigo)}
-.field label{font-size:12px;color:#7A819E;font-weight:500}
+.field label{font-size:12px;color:#5C6382;font-weight:500}
 .field input{border:0;outline:0;font:600 20px var(--font-head);color:var(--ink);letter-spacing:.04em;background:none;width:100%}
 .try-form .btn{padding:0 34px;font-size:16px}
-.try-hint{font-size:13px;color:#7A819E;margin-top:12px}
+.try-hint{font-size:13px;color:#5C6382;margin-top:12px}
 .result{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s ease}
 .result.open{grid-template-rows:1fr}
 .result-inner{overflow:hidden;min-height:0}
@@ -183,7 +183,7 @@ h3{font-size:20px;font-weight:600;letter-spacing:-.01em}
 .res-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
 .res-head h3{font-size:22px}
 dl.kv{display:grid;grid-template-columns:auto 1fr;gap:10px 22px;font-size:15px}
-dl.kv dt{color:#7A819E}
+dl.kv dt{color:#5C6382}
 dl.kv dd{color:var(--ink);font-weight:600}
 .res-note{margin-top:16px;padding:12px 14px;border-radius:12px;background:var(--coral-tint);color:#9B3217;font-size:14px}
 .diagram-box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
@@ -252,12 +252,12 @@ dl.kv dd{color:var(--ink);font-weight:600}
 .row .ticks li{color:var(--text)}
 .visual{background:linear-gradient(160deg,var(--mist),#EDF0FF);border:1px solid var(--line);border-radius:30px;padding:30px;position:relative;overflow:hidden}
 .coach{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:thin}
-.coach .cb{flex:none;width:74px;text-align:center;font-size:11px;color:#7A819E}
+.coach .cb{flex:none;width:74px;text-align:center;font-size:11px;color:#5C6382}
 .coach .cb .bay{margin-bottom:6px}
 .coach .cb.me .bay{outline:2.5px solid var(--coral);outline-offset:3px;border-radius:6px}
 .coach .cb.me{color:var(--coral);font-weight:600}
 .vis-title{font:600 18px var(--font-head);color:var(--ink);margin-bottom:4px}
-.vis-sub{font-size:14px;color:#7A819E;margin-bottom:18px}
+.vis-sub{font-size:14px;color:#5C6382;margin-bottom:18px}
 .wlcard{background:#fff;border-radius:18px;padding:18px;border:1px solid var(--line);margin-top:16px}
 .steps{display:flex;align-items:center;gap:10px;font:600 17px var(--font-head);color:var(--ink)}
 .steps span{white-space:nowrap;padding:6px 12px;border-radius:10px;background:var(--indigo-tint);color:var(--indigo)}
@@ -265,7 +265,7 @@ dl.kv dd{color:var(--ink);font-weight:600}
 .steps svg{width:20px;height:20px;color:#9AA2C7}
 .search-mock{background:#fff;border-radius:20px;padding:18px;border:1px solid var(--line)}
 .search-mock .fld{background:var(--mist);border:1.5px solid var(--line);border-radius:14px;padding:11px 16px;margin-bottom:10px}
-.search-mock .fld small{display:block;font-size:12px;color:#7A819E}
+.search-mock .fld small{display:block;font-size:12px;color:#5C6382}
 .search-mock .fld b{font-size:16px;color:#98A0C4;font-weight:500}
 .search-mock .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .avail{display:grid;gap:8px;margin-top:6px}
@@ -281,7 +281,7 @@ dl.kv dd{color:var(--ink);font-weight:600}
 .shotphone img{width:100%;height:auto;padding-top:30px;box-sizing:border-box;border-radius:36px;display:block;background:#F7F8FF}
 .lockshot{margin:0 auto;width:min(480px,100%);background:#000;border-radius:28px;padding:10px;box-shadow:0 30px 50px -30px rgba(11,16,48,.55)}
 .lockshot img{width:100%;height:auto;border-radius:20px;display:block}
-.shotcap{text-align:center;font-size:13px;color:#7A819E;margin-top:16px}
+.shotcap{text-align:center;font-size:13px;color:#5C6382;margin-top:16px}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .duo .shotphone{width:100%;max-width:250px;border-radius:38px;padding:8px;margin:0}
 .duo .shotphone img{border-radius:31px}
@@ -319,7 +319,7 @@ details{background:#fff;border:1px solid var(--line);border-radius:20px;transiti
 details[open]{border-color:#C5CFFF;box-shadow:0 20px 40px -30px rgba(54,84,255,.5)}
 summary{list-style:none;cursor:pointer;padding:22px 26px;font:600 18px var(--font-head);color:var(--ink);display:flex;justify-content:space-between;gap:16px;align-items:center;letter-spacing:-.01em}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"";flex:none;width:12px;height:12px;border-right:2.5px solid #7A819E;border-bottom:2.5px solid #7A819E;transform:rotate(45deg) translateY(-3px);transition:transform .2s}
+summary::after{content:"";flex:none;width:12px;height:12px;border-right:2.5px solid #5C6382;border-bottom:2.5px solid #5C6382;transform:rotate(45deg) translateY(-3px);transition:transform .2s}
 details[open] summary::after{transform:rotate(-135deg)}
 details p{padding:0 26px 24px;font-size:16.5px;max-width:68ch}
 
@@ -330,7 +330,7 @@ details p{padding:0 26px 24px;font-size:16.5px;max-width:68ch}
 footer{background:var(--night);color:#AAB2DC;padding:68px 0 30px;font-size:15px}
 .fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1.2fr;gap:40px;padding-bottom:44px;border-bottom:1px solid rgba(255,255,255,.1)}
 footer .logo{color:#fff;margin-bottom:14px}
-footer h5{color:#fff;font:600 16px var(--font-head);margin-bottom:14px}
+footer [data-fh]{font-size:16px;text-align:left;max-width:none;line-height:1.3;margin:0 0 14px;color:#fff;font:600 16px var(--font-head);margin-bottom:14px}
 footer ul{list-style:none;display:grid;gap:10px}
 footer a:hover{color:#fff}
 .mailrow{font-size:14px;color:#AAB2DC;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
@@ -387,14 +387,14 @@ footer a:hover{color:#fff}
 .check-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:var(--ink);color:#fff;font:700 12px var(--font-body);letter-spacing:.09em;text-transform:uppercase;margin-bottom:14px}
 .check-badge i{width:18px;height:18px;border-radius:50%;background:#34D27B;box-shadow:0 0 0 0 rgba(52,210,123,.7);animation:ckpulse 1.6s infinite}
 @keyframes ckpulse{70%{box-shadow:0 0 0 18px rgba(52,210,123,0)}100%{box-shadow:0 0 0 0 rgba(52,210,123,0)}}
-.check-hint{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 auto 12px;font:700 15px var(--font-head);color:#D6431F}
+.check-hint{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 auto 12px;font:700 15px var(--font-head);color:#B33417}
 .check-hint b{display:inline-block;font-size:45px;line-height:1;animation:ckbounce 1.2s ease-in-out infinite}
 @keyframes ckbounce{50%{transform:translateY(5px)}}
 .check-card{border:2.5px solid var(--coral);box-shadow:0 0 0 7px rgba(255,107,74,.16),0 34px 70px -24px rgba(11,16,48,.5)}
 .check-tabs{background:var(--ink);border-bottom:0;padding:12px}
 .check-tabs button{color:#C9CFF5}
 .check-tabs button:hover{background:rgba(255,255,255,.08);color:#fff}
-.check-tabs button[aria-selected="true"]{background:var(--coral);color:#fff;box-shadow:0 8px 20px -8px rgba(255,107,74,.8)}
+.check-tabs button[aria-selected="true"]{background:#CF3A18;color:#fff;box-shadow:0 8px 20px -8px rgba(255,107,74,.8)}
 .check-panel{padding:26px 22px}
 .ck-form .field{border:2px solid var(--indigo);box-shadow:0 0 0 4px var(--indigo-tint)}
 .ck-form .field:focus-within{border-color:var(--coral);box-shadow:0 0 0 4px rgba(255,107,74,.22)}
@@ -465,13 +465,13 @@ footer a:hover{color:#fff}
 .gate-msg{min-height:22px;font-size:14px;color:#B73A1E;margin-bottom:8px}
 .gate-actions{display:flex;flex-wrap:wrap;gap:10px}
 .gate-actions .btn{flex:1;padding:14px 18px;font-size:15px}
-.gate-tag{display:inline-block;padding:6px 12px;border-radius:999px;background:var(--coral-tint);color:#D6431F;font:700 11px var(--font-body);letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+.gate-tag{display:inline-block;padding:6px 12px;border-radius:999px;background:var(--coral-tint);color:#B33417;font:700 11px var(--font-body);letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
 .gate-card{text-align:center;border-top:6px solid var(--coral)}
 .gate-card h3{font:700 25px/1.15 var(--font-head);letter-spacing:-.02em;margin-bottom:6px}
 .gate-price{margin:2px 0 12px;font:700 68px/1 var(--font-head);color:var(--coral);letter-spacing:-.03em}
 .gate-price small{display:block;margin-top:6px;font:600 14px var(--font-body);color:var(--text);letter-spacing:0}
 .gate-card p{font-size:15px;line-height:1.5;color:var(--text);margin:0 0 16px}
-.gate-app-btn{display:block;padding:15px 18px;border-radius:999px;background:var(--coral);color:#fff;font:700 16px var(--font-body);text-decoration:none;box-shadow:0 10px 24px -8px rgba(255,107,74,.7)}
+.gate-app-btn{display:block;padding:15px 18px;border-radius:999px;background:#CF3A18;color:#fff;font:700 16px var(--font-body);text-decoration:none;box-shadow:0 10px 24px -8px rgba(255,107,74,.7)}
 .gate-show{display:block;width:100%;margin-top:10px;padding:13px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:600 15px var(--font-body);cursor:pointer}
 .gate-show:disabled{opacity:.6;cursor:default}
 .gate-no{display:block;width:100%;margin-top:4px;padding:10px;border:0;background:none;color:var(--text);font:600 14px var(--font-body);cursor:pointer;text-decoration:underline}
@@ -494,18 +494,18 @@ body.ck-noscroll{overflow:hidden}
 .ck-end{font:600 13px var(--font-body);color:var(--ink);max-width:28%}
 .ck-track{position:relative;flex:1;height:0;border-top:3px dotted var(--indigo);margin:0 6px}
 .ck-dot{position:absolute;top:-10px;width:17px;height:17px;margin-left:-8px;border-radius:50%;background:var(--coral);border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.3)}
-.ck-mapnote{font-size:12px;color:#7A819E;margin-bottom:12px}
+.ck-mapnote{font-size:12px;color:#5C6382;margin-bottom:12px}
 .ck-rows{border:1.5px solid var(--line);border-radius:14px;margin:10px 0}
 .ck-row{display:flex;justify-content:space-between;gap:14px;padding:11px 14px;border-bottom:1px solid var(--line);font-size:14px}
 .ck-row:last-child{border-bottom:0}
-.ck-row span{color:#7A819E}
+.ck-row span{color:#5C6382}
 .ck-row b{color:var(--ink);font-weight:600;text-align:right}
 .ck-all{margin-top:10px}
 .ck-all summary{cursor:pointer;font:600 14px var(--font-body);color:var(--indigo);padding:6px 0}
 .ck-msg + .ck-msg{margin-top:8px}
 @media (max-width:640px){.ck-map{height:240px}}
 
-.ftrains{margin-top:30px}.ftrains h5{color:#fff;font:600 16px var(--font-head);margin-bottom:12px}.ftrains div{display:flex;flex-wrap:wrap;gap:8px}.ftrains a{border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 12px;font-size:13px}
+.ftrains{margin-top:30px}.ftrains [data-fh]{color:#fff;font:600 16px var(--font-head);margin-bottom:12px}.ftrains div{display:flex;flex-wrap:wrap;gap:8px}.ftrains a{border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 12px;font-size:13px}
 
 .badge{display:inline-block;line-height:0}.badge img{height:48px;width:auto;display:block}.gate-stores .badge img,.ck-badges .badge img{height:40px}.ck-badges{display:flex;gap:10px;flex-wrap:wrap}
 
@@ -554,7 +554,7 @@ body.ck-noscroll{overflow:hidden}
 <div class="nav-shell">
   <nav class="nav" aria-label="Main">
     <a class="logo" href="#top" aria-label="ClearBerth home">
-      <img src="shots/icon.png?v=2" alt="" width="30" height="30">
+      <img srcset="shots/icon-96.png 96w, shots/icon.png?v=2 192w" sizes="30px" src="shots/icon.png?v=2" alt="" width="30" height="30">
       ClearBerth
     </a>
     <ul>
@@ -573,8 +573,8 @@ body.ck-noscroll{overflow:hidden}
     <h1>Your train journey, made clear.</h1>
     <p class="lead">See your berth on a diagram, track the train live, and get an alert the moment your waitlist moves.</p>
     <div class="cta-row">
-      <a class="badge" target="_blank" rel="noopener" href="https://apps.apple.com/in/app/clearberth/id6802574946"><img src="shots/app-store-badge.svg" alt="Download on the App Store" height="48"></a>
-      <a class="badge" target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.aditya.clearberth"><img src="shots/google-play-badge.png" alt="Get it on Google Play" height="48"></a>
+      <a class="badge" target="_blank" rel="noopener" href="https://apps.apple.com/in/app/clearberth/id6802574946"><img width="144" src="shots/app-store-badge.svg" alt="Download on the App Store" height="48"></a>
+      <a class="badge" target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.aditya.clearberth"><img srcset="shots/google-play-badge-300.png 300w, shots/google-play-badge.png 478w" sizes="162px" width="162" src="shots/google-play-badge.png" alt="Get it on Google Play" height="48"></a>
     </div>
     <p class="hero-note">Free to start. Built by a regular train traveller, for train travellers.</p>
   </div>
@@ -587,8 +587,8 @@ body.ck-noscroll{overflow:hidden}
     <div class="phone">
       <div class="screen">
         <div class="notch"></div>
-        <img src="shots/pnr.webp" alt="ClearBerth PNR status screen with a seat diagram and the passenger's berth highlighted" width="720" height="1484">
-        <div class="heropush" role="img" aria-label="ClearBerth Arrival Alert push notification: your train SCL GHY EXP is about 1 hour from New Haflong"><img src="shots/icon.png?v=2" alt="" width="38" height="38"><div><div class="hp-top"><b>Arrival Alert</b><span>now</span></div><p>Your train SCL GHY EXP is about 1 hour from NEW HAFLONG.</p></div></div>
+        <img srcset="shots/pnr-560.webp 560w, shots/pnr.webp 720w" sizes="(max-width: 600px) 80vw, 340px" src="shots/pnr.webp" alt="ClearBerth PNR status screen with a seat diagram and the passenger's berth highlighted" width="720" height="1484">
+        <div class="heropush" role="img" aria-label="ClearBerth Arrival Alert push notification: your train SCL GHY EXP is about 1 hour from New Haflong"><img srcset="shots/icon-96.png 96w, shots/icon.png?v=2 192w" sizes="38px" src="shots/icon.png?v=2" alt="" width="38" height="38"><div><div class="hp-top"><b>Arrival Alert</b><span>now</span></div><p>Your train SCL GHY EXP is about 1 hour from NEW HAFLONG.</p></div></div>
       </div>
     </div>
   </div>
@@ -610,12 +610,12 @@ body.ck-noscroll{overflow:hidden}
           <h3>Check my PNR</h3>
           <p>See if you are confirmed, and your exact berth on a diagram.</p>
           <div class="pt-cta">
-            <a class="badge pt-ios" target="_blank" rel="noopener" href="https://apps.apple.com/in/app/clearberth/id6802574946?ppid=ad7165ba-1c27-420a-99cb-1ba2e3c80776"><img src="shots/app-store-badge.svg" alt="Download on the App Store" height="44"></a>
-            <a class="badge pt-and" target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.aditya.clearberth&listing=pnr"><img src="shots/google-play-badge.png" alt="Get it on Google Play" height="44"></a>
+            <a class="badge pt-ios" target="_blank" rel="noopener" href="https://apps.apple.com/in/app/clearberth/id6802574946?ppid=ad7165ba-1c27-420a-99cb-1ba2e3c80776"><img width="132" src="shots/app-store-badge.svg" alt="Download on the App Store" height="44"></a>
+            <a class="badge pt-and" target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.aditya.clearberth&listing=pnr"><img srcset="shots/google-play-badge-300.png 300w, shots/google-play-badge.png 478w" sizes="148px" width="148" src="shots/google-play-badge.png" alt="Get it on Google Play" height="44"></a>
           </div>
           <a class="pt-open" href="irctcavailability://pnr" data-tab="pnr"><b>Already installed? Open the app</b> <span aria-hidden="true">&rarr;</span></a>
         </div>
-        <div class="pt-shot"><div class="pt-ph"><img src="shots/pnr.webp" alt="ClearBerth PNR status screen with the berth highlighted on a diagram" width="720" height="1484" loading="lazy"><img class="pn" src="shots/pnr-notif.webp" alt="ClearBerth PNR Update notification: CNF S1 73 now, was RLWL 12, train 14888 Haridwar to Rishikesh" width="900" height="423" loading="lazy"></div></div>
+        <div class="pt-shot"><div class="pt-ph"><img srcset="shots/pnr-560.webp 560w, shots/pnr.webp 720w" sizes="(max-width: 600px) 80vw, 340px" src="shots/pnr.webp" alt="ClearBerth PNR status screen with the berth highlighted on a diagram" width="720" height="1484" loading="lazy"><img srcset="shots/pnr-notif-360.webp 360w, shots/pnr-notif.webp 900w" sizes="(max-width: 600px) 80vw, 340px" class="pn" src="shots/pnr-notif.webp" alt="ClearBerth PNR Update notification: CNF S1 73 now, was RLWL 12, train 14888 Haridwar to Rishikesh" width="900" height="423" loading="lazy"></div></div>
       </article>
       <article class="pt pt-trk">
         <div class="pt-copy">
@@ -623,12 +623,12 @@ body.ck-noscroll{overflow:hidden}
           <h3>Track my train</h3>
           <p>Where it is right now, how late it is, and an alert before your station.</p>
           <div class="pt-cta">
-            <a class="badge pt-ios" target="_blank" rel="noopener" href="https://apps.apple.com/in/app/clearberth/id6802574946?ppid=f3449268-d660-4e16-ad6a-6d4030b3b2e4"><img src="shots/app-store-badge.svg" alt="Download on the App Store" height="44"></a>
-            <a class="badge pt-and" target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.aditya.clearberth&listing=tracking"><img src="shots/google-play-badge.png" alt="Get it on Google Play" height="44"></a>
+            <a class="badge pt-ios" target="_blank" rel="noopener" href="https://apps.apple.com/in/app/clearberth/id6802574946?ppid=f3449268-d660-4e16-ad6a-6d4030b3b2e4"><img width="132" src="shots/app-store-badge.svg" alt="Download on the App Store" height="44"></a>
+            <a class="badge pt-and" target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.aditya.clearberth&listing=tracking"><img srcset="shots/google-play-badge-300.png 300w, shots/google-play-badge.png 478w" sizes="148px" width="148" src="shots/google-play-badge.png" alt="Get it on Google Play" height="44"></a>
           </div>
           <a class="pt-open" href="irctcavailability://tracking" data-tab="tracking"><b>Already installed? Open the app</b> <span aria-hidden="true">&rarr;</span></a>
         </div>
-        <div class="pt-shot"><img src="shots/lock-live-onboard.webp" alt="ClearBerth live train widget on the lock screen: train 19725 on time, 485 kms to Gorakhpur Jn, platform 9, with a Boarding Alert" width="900" height="695" loading="lazy"></div>
+        <div class="pt-shot"><img srcset="shots/lock-live-onboard-600.webp 600w, shots/lock-live-onboard.webp 900w" sizes="(max-width: 600px) 80vw, 340px" src="shots/lock-live-onboard.webp" alt="ClearBerth live train widget on the lock screen: train 19725 on time, 485 kms to Gorakhpur Jn, platform 9, with a Boarding Alert" width="900" height="695" loading="lazy"></div>
       </article>
       <article class="pt pt-bk">
         <div class="pt-copy">
@@ -636,12 +636,12 @@ body.ck-noscroll{overflow:hidden}
           <h3>Book a ticket</h3>
           <p>Find trains and seats, then book without leaving the app.</p>
           <div class="pt-cta">
-            <a class="badge pt-ios" target="_blank" rel="noopener" href="https://apps.apple.com/in/app/clearberth/id6802574946?ppid=c141965f-a90d-4a70-8f67-5f11c1574c1b"><img src="shots/app-store-badge.svg" alt="Download on the App Store" height="44"></a>
-            <a class="badge pt-and" target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.aditya.clearberth&listing=book"><img src="shots/google-play-badge.png" alt="Get it on Google Play" height="44"></a>
+            <a class="badge pt-ios" target="_blank" rel="noopener" href="https://apps.apple.com/in/app/clearberth/id6802574946?ppid=c141965f-a90d-4a70-8f67-5f11c1574c1b"><img width="132" src="shots/app-store-badge.svg" alt="Download on the App Store" height="44"></a>
+            <a class="badge pt-and" target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.aditya.clearberth&listing=book"><img srcset="shots/google-play-badge-300.png 300w, shots/google-play-badge.png 478w" sizes="148px" width="148" src="shots/google-play-badge.png" alt="Get it on Google Play" height="44"></a>
           </div>
           <a class="pt-open" href="irctcavailability://book" data-tab="book"><b>Already installed? Open the app</b> <span aria-hidden="true">&rarr;</span></a>
         </div>
-        <div class="pt-shot"><img src="shots/book.webp" alt="ClearBerth Book tab showing trains and seat availability" width="720" height="1484" loading="lazy"></div>
+        <div class="pt-shot"><img srcset="shots/book-560.webp 560w, shots/book.webp 720w" sizes="(max-width: 600px) 80vw, 340px" src="shots/book.webp" alt="ClearBerth Book tab showing trains and seat availability" width="720" height="1484" loading="lazy"></div>
       </article>
     </div>
   </div>
@@ -775,10 +775,10 @@ body.ck-noscroll{overflow:hidden}
     <h2 id="dark-h">One app for the whole journey.</h2>
     <p class="lead">From the first waitlist check to the last station, ClearBerth keeps the answers in one place.</p>
 
-    <div class="pills" role="tablist" aria-label="Journey stages">
+    <div class="pills"><div role="tablist" aria-label="Journey stages" style="display:contents">
       <button role="tab" id="t1" aria-selected="true" aria-controls="p1">Before you travel</button>
       <button role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1">Travel day</button>
-      <button role="tab" id="t3" aria-selected="false" aria-controls="p3" tabindex="-1">On board</button>
+      <button role="tab" id="t3" aria-selected="false" aria-controls="p3" tabindex="-1">On board</button></div>
       <a class="btn btn-coral" href="#get-app">Get the app</a>
     </div>
 
@@ -793,7 +793,7 @@ body.ck-noscroll{overflow:hidden}
         </ul>
       </div>
       <div class="glass">
-        <div class="notif"><div class="ico" style="background:#FF0000">WL</div><div><b>Waitlist moved up</b><span>WL 12 to WL 4</span></div></div>
+        <div class="notif"><div class="ico" style="background:#D10000">WL</div><div><b>Waitlist moved up</b><span>WL 12 to WL 4</span></div></div>
         <div class="notif"><div class="ico" style="background:#FFA52E;color:#0B0F26">RAC</div><div><b>You are now RAC</b><span>RAC 3. A berth is close.</span></div></div>
         <div class="notif"><div class="ico" style="background:#7CFBA2;color:#0B0F26">CNF</div><div><b>Ticket CNF</b><span>Confirmed. Your berth diagram is ready.</span></div></div>
         <div class="notif"><div class="ico" style="background:var(--indigo)">1h</div><div><b>Boarding Alert</b><span>Your train SCL GHY EXP is about 1 hour from SILCHAR. Start heading to the platform.</span></div></div>
@@ -845,7 +845,7 @@ body.ck-noscroll{overflow:hidden}
       </ul>
     </div>
     <div class="visual">
-      <figure class="shotphone"><img src="shots/pnr.webp" alt="PNR status with a berth diagram and coach position on the platform" width="720" height="1484" loading="lazy"></figure>
+      <figure class="shotphone"><img srcset="shots/pnr-560.webp 560w, shots/pnr.webp 720w" sizes="(max-width: 600px) 80vw, 340px" src="shots/pnr.webp" alt="PNR status with a berth diagram and coach position on the platform" width="720" height="1484" loading="lazy"></figure>
       <p class="shotcap">Seat diagram and coach position, from the app.</p>
   </div>
 </section>
@@ -907,7 +907,7 @@ body.ck-noscroll{overflow:hidden}
       </ul>
     </div>
     <div class="visual">
-      <figure class="shotphone"><img src="shots/book.webp" alt="ClearBerth Book tab with dates, classes and trains ranked by punctuality" width="720" height="1484" loading="lazy"></figure>
+      <figure class="shotphone"><img srcset="shots/book-560.webp 560w, shots/book.webp 720w" sizes="(max-width: 600px) 80vw, 340px" src="shots/book.webp" alt="ClearBerth Book tab with dates, classes and trains ranked by punctuality" width="720" height="1484" loading="lazy"></figure>
       <p class="shotcap">Book tab, from the app.</p>
   </div>
 </section>
@@ -924,7 +924,7 @@ body.ck-noscroll{overflow:hidden}
 .hx-card p{margin:0 0 10px;font-size:16px}
 .hx-card p:last-child{margin-bottom:0}
 .hx-card a{text-decoration:underline;font-weight:600;color:var(--indigo-deep)}
-.hx-note{margin-top:22px;font-size:14px;color:#7A819E}
+.hx-note{margin-top:22px;font-size:14px;color:#5C6382}
 .hx-alt{background:var(--mist);margin-top:60px;padding-bottom:84px}
 </style>
 
@@ -1089,8 +1089,8 @@ body.ck-noscroll{overflow:hidden}
     <h2>Your next train, made clear.</h2>
     <p>Download ClearBerth and add your PNR in seconds.</p>
     <div class="cta-row">
-      <a class="badge" target="_blank" rel="noopener" href="https://apps.apple.com/in/app/clearberth/id6802574946"><img src="shots/app-store-badge.svg" alt="Download on the App Store" height="48"></a>
-      <a class="badge" target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.aditya.clearberth"><img src="shots/google-play-badge.png" alt="Get it on Google Play" height="48"></a>
+      <a class="badge" target="_blank" rel="noopener" href="https://apps.apple.com/in/app/clearberth/id6802574946"><img width="144" src="shots/app-store-badge.svg" alt="Download on the App Store" height="48"></a>
+      <a class="badge" target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.aditya.clearberth"><img srcset="shots/google-play-badge-300.png 300w, shots/google-play-badge.png 478w" sizes="162px" width="162" src="shots/google-play-badge.png" alt="Get it on Google Play" height="48"></a>
     </div>
   </div>
 </section>
@@ -1099,45 +1099,45 @@ body.ck-noscroll{overflow:hidden}
   <div class="wrap">
     <div class="fgrid">
       <div>
-        <a class="logo" href="#top"><img src="shots/icon.png?v=2" alt="" width="30" height="30">ClearBerth</a>
+        <a class="logo" href="#top"><img srcset="shots/icon-96.png 96w, shots/icon.png?v=2 192w" sizes="30px" src="shots/icon.png?v=2" alt="" width="30" height="30">ClearBerth</a>
         <p>Trains, made clear. An independent app for Indian Railways travellers.</p>
       </div>
       <div>
-        <h5>App</h5>
+        <h2 data-fh="1">App</h2>
         <ul><li><a href="#features">Features</a></li><li><a href="#book">Book</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#faq">FAQ</a></li><li><a href="/pnr-status/">PNR status</a></li><li><a href="/train-kahan-hai/">Train kahan hai?</a></li><li><a href="/lock-screen-train-alerts/">Lock screen alerts</a></li><li><a href="/hi/pnr-status/">हिंदी में PNR</a></li></ul>
       </div>
       <div>
-        <h5>About</h5>
+        <h2 data-fh="1">About</h2>
         <ul><li><a href="/about/">About ClearBerth</a></li><li><a href="/guides/">Guides</a></li><li><a href="/contact/">Contact</a></li></ul>
       </div>
       <div>
-        <h5>Support</h5>
+        <h2 data-fh="1">Support</h2>
         <ul><li><a href="mailto:clearberth.support@gmail.com?subject=ClearBerth%20support">Contact support</a></li>
           <li class="mailrow"><span id="mailText">clearberth.support@gmail.com</span> <button type="button" id="copyMail" class="copybtn">Copy</button></li><li><a href="https://x.com/ClearBerthApp" target="_blank" rel="noopener">X: @ClearBerthApp</a></li><li><a href="https://clearberth.app/clearberth/privacy.htm" target="_blank" rel="noopener">Privacy policy</a></li></ul>
       </div>
       <div>
-        <h5>Download</h5>
+        <h2 data-fh="1">Download</h2>
         <div class="stores">
-          <a class="badge" target="_blank" rel="noopener" href="https://apps.apple.com/in/app/clearberth/id6802574946"><img src="shots/app-store-badge.svg" alt="Download on the App Store" height="48"></a>
-          <a class="badge" target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.aditya.clearberth"><img src="shots/google-play-badge.png" alt="Get it on Google Play" height="48"></a>
+          <a class="badge" target="_blank" rel="noopener" href="https://apps.apple.com/in/app/clearberth/id6802574946"><img width="144" src="shots/app-store-badge.svg" alt="Download on the App Store" height="48"></a>
+          <a class="badge" target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.aditya.clearberth"><img srcset="shots/google-play-badge-300.png 300w, shots/google-play-badge.png 478w" sizes="162px" width="162" src="shots/google-play-badge.png" alt="Get it on Google Play" height="48"></a>
         </div>
       </div>
     </div>
 <!--finder-start-->
     <div class="ffind" id="ffind">
-      <h5>Find your station or train</h5>
+      <h2 data-fh="1">Find your station or train</h2>
       <label class="sr" for="ffq">Station name or code, train number or name</label>
       <input id="ffq" type="search" autocomplete="off" placeholder="Station (Kanpur or CNB) or train (12301 or Rajdhani)" aria-controls="ffres">
       <div id="ffres" aria-live="polite"></div>
     </div>
     <style>
-    .ffind{margin-top:30px}.ffind h5{color:#fff;font:600 16px var(--font-head);margin-bottom:12px}
+    .ffind{margin-top:30px}.ffind [data-fh]{color:#fff;font:600 16px var(--font-head);margin-bottom:12px}
     .ffind .sr{position:absolute;left:-9999px}
     .ffind input{width:100%;max-width:560px;box-sizing:border-box;padding:12px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;font:16px var(--font-body)}
     .ffind input::placeholder{color:rgba(255,255,255,.6)}
     .ffind input:focus{outline:2px solid #fff;outline-offset:2px}
     #ffres{margin-top:12px;display:grid;gap:14px;max-width:760px}
-    #ffres h6{color:rgba(255,255,255,.7);font:600 12px var(--font-body);letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
+    #ffres [data-fh]{color:rgba(255,255,255,.7);font:600 12px var(--font-body);letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
     #ffres div{display:flex;flex-wrap:wrap;gap:8px}
     #ffres a{border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 12px;font-size:13px}
     #ffres p{color:rgba(255,255,255,.75);font-size:14px}
@@ -1174,8 +1174,8 @@ body.ck-noscroll{overflow:hidden}
         if(raw.length<2){out.innerHTML='';return}
         load(function(){
           var toks=raw.split(/\s+/),st=rank(idx.s,toks,raw),tr=rank(idx.t,toks,raw),h='';
-          if(st.length)h+='<section><h6>Stations</h6><div>'+st.map(function(e){return '<a href="/station/'+e.k.toLowerCase()+'/">'+esc(e.n)+' ('+esc(e.k)+')</a>'}).join('')+'</div></section>';
-          if(tr.length)h+='<section><h6>Trains</h6><div>'+tr.map(function(e){return '<a href="/train/'+e.k+'/">'+esc(e.k+' '+e.n)+'</a>'}).join('')+'</div></section>';
+          if(st.length)h+='<section><h3 data-fh="1">Stations</h3><div>'+st.map(function(e){return '<a href="/station/'+e.k.toLowerCase()+'/">'+esc(e.n)+' ('+esc(e.k)+')</a>'}).join('')+'</div></section>';
+          if(tr.length)h+='<section><h3 data-fh="1">Trains</h3><div>'+tr.map(function(e){return '<a href="/train/'+e.k+'/">'+esc(e.k+' '+e.n)+'</a>'}).join('')+'</div></section>';
           out.innerHTML=h||'<p>No station or train found for &ldquo;'+esc(q.value.trim())+'&rdquo;.</p>';
         });
       }
@@ -1185,7 +1185,7 @@ body.ck-noscroll{overflow:hidden}
     })();
     </script>
 <!--finder-end-->
-    <div class="ftrains"><h5>Track a popular train</h5><div><a href="/train/12301/">12301 Howrah - New Delhi Rajdhani Express</a><a href="/train/12302/">12302 New Delhi - Howrah Rajdhani Express</a><a href="/train/12951/">12951 Mumbai Central - New Delhi Tejas Rajdhani Express</a><a href="/train/12952/">12952 New Delhi - Mumbai Central Tejas Rajdhani Express</a><a href="/train/12423/">12423 Dibrugarh - New Delhi Rajdhani Express</a><a href="/train/12424/">12424 New Delhi - Dibrugarh Rajdhani Express</a><a href="/train/12627/">12627 Karnataka Express</a><a href="/train/12841/">12841 Coromandel Express</a><a href="/train/12723/">12723 Telangana Express</a><a href="/train/12615/">12615 Grand Trunk Express</a><a href="/train/12259/">12259 Sealdah - Bikaner AC Duronto Express</a><a href="/train/22691/">22691 KSR Bengaluru - Hazrat Nizamuddin Rajdhani Express</a><a href="/train/12433/">12433 Chennai Central - Hazrat Nizamuddin Rajdhani Express</a><a href="/train/12621/">12621 Tamil Nadu Express</a><a href="/train/12009/">12009 Mumbai Central - Ahmedabad Shatabdi Express</a><a href="/train/">All trains</a></div></div>
+    <div class="ftrains"><h2 data-fh="1">Track a popular train</h2><div><a href="/train/12301/">12301 Howrah - New Delhi Rajdhani Express</a><a href="/train/12302/">12302 New Delhi - Howrah Rajdhani Express</a><a href="/train/12951/">12951 Mumbai Central - New Delhi Tejas Rajdhani Express</a><a href="/train/12952/">12952 New Delhi - Mumbai Central Tejas Rajdhani Express</a><a href="/train/12423/">12423 Dibrugarh - New Delhi Rajdhani Express</a><a href="/train/12424/">12424 New Delhi - Dibrugarh Rajdhani Express</a><a href="/train/12627/">12627 Karnataka Express</a><a href="/train/12841/">12841 Coromandel Express</a><a href="/train/12723/">12723 Telangana Express</a><a href="/train/12615/">12615 Grand Trunk Express</a><a href="/train/12259/">12259 Sealdah - Bikaner AC Duronto Express</a><a href="/train/22691/">22691 KSR Bengaluru - Hazrat Nizamuddin Rajdhani Express</a><a href="/train/12433/">12433 Chennai Central - Hazrat Nizamuddin Rajdhani Express</a><a href="/train/12621/">12621 Tamil Nadu Express</a><a href="/train/12009/">12009 Mumbai Central - Ahmedabad Shatabdi Express</a><a href="/train/">All trains</a></div></div>
     <div class="fine"><span>© 2026 ClearBerth. All rights reserved.</span><span>Screens and alerts on this page use sample data.</span></div>
   </div>
 </footer>
@@ -2016,5 +2016,5 @@ body.ck-noscroll{overflow:hidden}
 })();
 </script>
 <script>(function(){var t=document.querySelector('.wtrack');if(!t)return;var d=t.parentNode.querySelectorAll('.wdots button');function u(){var i=Math.round(t.scrollLeft/t.clientWidth);d.forEach(function(b,k){b.classList.toggle('on',k===i)})}t.addEventListener('scroll',u,{passive:true});d.forEach(function(b,k){b.addEventListener('click',function(){t.scrollTo({left:k*t.clientWidth,behavior:'smooth'})})})})();</script>
-<!--vidpop--><div id="vidpop" hidden role="dialog" aria-label="How-to videos" style="position:fixed;left:50%;transform:translateX(-50%);bottom:96px;z-index:2147483000;width:min(420px,calc(100% - 24px));background:#0B1030;color:#fff;border-radius:18px;box-shadow:0 18px 40px -10px rgba(0,0,0,.5);padding:16px 44px 16px 16px;font-family:Inter,system-ui,sans-serif;line-height:1.45"><button id="vidpopX" aria-label="Close" style="position:absolute;top:8px;right:8px;width:32px;height:32px;border:0;border-radius:16px;background:rgba(255,255,255,.14);color:#fff;font-size:17px;cursor:pointer">&#10005;</button><b id="vidpopT" style="display:block;font:600 16px Poppins,system-ui,sans-serif"></b><span id="vidpopS" style="display:block;font-size:14px;color:#C9CFEE;margin:4px 0 12px"></span><a id="vidpopA" href="/how-to-videos/" style="display:inline-block;background:#FF6B4A;color:#fff;border-radius:999px;padding:10px 18px;font-weight:600;font-size:15px;text-decoration:none"></a></div><script>(function(){try{if(location.pathname.indexOf('/how-to-videos/')===0)return;if(sessionStorage.getItem('cbVidPop'))return;}catch(e){}var hi=(document.documentElement.lang||'').indexOf('hi')===0,p=document.getElementById('vidpop');if(!p)return;document.getElementById('vidpopT').textContent=hi?'\u091f\u093f\u0915\u091f \u092c\u0941\u0915 \u0915\u0930\u0928\u093e \u0938\u0940\u0916\u0947\u0902: \u0935\u0940\u0921\u093f\u092f\u094b':'How-to videos';document.getElementById('vidpopS').textContent=hi?'\u0924\u0924\u094d\u0915\u093e\u0932, \u092a\u094d\u0930\u0940\u092e\u093f\u092f\u092e \u0924\u0924\u094d\u0915\u093e\u0932, \u0932\u0947\u0921\u0940\u091c\u093c \u0915\u094b\u091f\u093e \u0914\u0930 \u0938\u0940\u0928\u093f\u092f\u0930 \u0938\u093f\u091f\u0940\u091c\u093c\u0928 \u0932\u094b\u0905\u0930 \u092c\u0930\u094d\u0925 \u0915\u0948\u0938\u0947 \u092c\u0941\u0915 \u0915\u0930\u0947\u0902, \u0915\u0926\u092e \u0926\u0930 \u0915\u0926\u092e\u0964':'See how to book Tatkal, Premium Tatkal, Ladies quota and Senior citizen lower berth tickets, step by step.';document.getElementById('vidpopA').textContent=hi?'\u0935\u0940\u0921\u093f\u092f\u094b \u0926\u0947\u0916\u0947\u0902':'Watch the videos';function done(){p.hidden=true;try{sessionStorage.setItem('cbVidPop','1')}catch(e){}}document.getElementById('vidpopX').onclick=done;document.getElementById('vidpopA').addEventListener('click',done);p.hidden=false;})();</script><!--/vidpop--></body>
+<!--vidpop--><div id="vidpop" hidden role="dialog" aria-label="How-to videos" style="position:fixed;left:50%;transform:translateX(-50%);bottom:96px;z-index:2147483000;width:min(420px,calc(100% - 24px));background:#0B1030;color:#fff;border-radius:18px;box-shadow:0 18px 40px -10px rgba(0,0,0,.5);padding:16px 44px 16px 16px;font-family:Inter,system-ui,sans-serif;line-height:1.45"><button id="vidpopX" aria-label="Close" style="position:absolute;top:8px;right:8px;width:32px;height:32px;border:0;border-radius:16px;background:rgba(255,255,255,.14);color:#fff;font-size:17px;cursor:pointer">&#10005;</button><b id="vidpopT" style="display:block;font:600 16px Poppins,system-ui,sans-serif"></b><span id="vidpopS" style="display:block;font-size:14px;color:#C9CFEE;margin:4px 0 12px"></span><a id="vidpopA" href="/how-to-videos/" style="display:inline-block;background:#CF3A18;color:#fff;border-radius:999px;padding:10px 18px;font-weight:600;font-size:15px;text-decoration:none"></a></div><script>(function(){try{if(location.pathname.indexOf('/how-to-videos/')===0)return;if(sessionStorage.getItem('cbVidPop'))return;}catch(e){}var hi=(document.documentElement.lang||'').indexOf('hi')===0,p=document.getElementById('vidpop');if(!p)return;document.getElementById('vidpopT').textContent=hi?'\u091f\u093f\u0915\u091f \u092c\u0941\u0915 \u0915\u0930\u0928\u093e \u0938\u0940\u0916\u0947\u0902: \u0935\u0940\u0921\u093f\u092f\u094b':'How-to videos';document.getElementById('vidpopS').textContent=hi?'\u0924\u0924\u094d\u0915\u093e\u0932, \u092a\u094d\u0930\u0940\u092e\u093f\u092f\u092e \u0924\u0924\u094d\u0915\u093e\u0932, \u0932\u0947\u0921\u0940\u091c\u093c \u0915\u094b\u091f\u093e \u0914\u0930 \u0938\u0940\u0928\u093f\u092f\u0930 \u0938\u093f\u091f\u0940\u091c\u093c\u0928 \u0932\u094b\u0905\u0930 \u092c\u0930\u094d\u0925 \u0915\u0948\u0938\u0947 \u092c\u0941\u0915 \u0915\u0930\u0947\u0902, \u0915\u0926\u092e \u0926\u0930 \u0915\u0926\u092e\u0964':'See how to book Tatkal, Premium Tatkal, Ladies quota and Senior citizen lower berth tickets, step by step.';document.getElementById('vidpopA').textContent=hi?'\u0935\u0940\u0921\u093f\u092f\u094b \u0926\u0947\u0916\u0947\u0902':'Watch the videos';function done(){p.hidden=true;try{sessionStorage.setItem('cbVidPop','1')}catch(e){}}document.getElementById('vidpopX').onclick=done;document.getElementById('vidpopA').addEventListener('click',done);p.hidden=false;})();</script><!--/vidpop--></body>
 </html>
