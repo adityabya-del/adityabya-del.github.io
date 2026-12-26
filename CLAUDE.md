@@ -130,3 +130,9 @@ Safe to run twice (marker `<!--metapixel-->`).
 AdSense was approved. On the owner's instruction ("if google wants to put ads on other pages then so be it") Auto ads were switched ON for clearberth.app in AdSense, which overrides the earlier "ads on the home page only" rule. `tools/add_adsense_auto.py` puts the AdSense script (ca-pub-8595461358711655, marker `<!--adsense-auto-->`) before </head> on every page, and makes the home page banners reuse it. The generators were NOT changed, so after any rebuild run:
    `python3 tools/add_adsense_auto.py --write`
 Safe to run twice. The 3 manual banner units (slots 2889282866, 5978480631, 9718735893) stay on the home page. The rewarded gate still uses the test ad unit until the Ad Manager network (code 23412758096) is approved and a rewarded unit is made.
+
+## How-to videos page and pop-up (26 Dec 2026)
+
+/how-to-videos/ embeds the owner's YouTube how-to videos (Tatkal, Premium Tatkal, Ladies quota, Senior citizen lower berth). `tools/add_video_popup.py` puts a small card at the bottom of every page (`<!--vidpop-->`) pointing to that page, shown on arrival once per visit (not on /how-to-videos/ itself; Hindi text on lang="hi" pages). The generators were NOT changed, so after any rebuild run:
+   `python3 tools/add_video_popup.py --write`
+Safe to run twice. To add a video, add an iframe card to how-to-videos/index.html (and its ld+json entry).
