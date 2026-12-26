@@ -140,3 +140,9 @@ Safe to run twice. To add a video, add an iframe card to how-to-videos/index.htm
 ## Lighthouse fixes (26 Dec 2026)
 
 `tools/optimize_images.py --write` adds srcset (smaller copies shots/icon-96.png, google-play-badge-300.png, and on the home page book-320/560, pnr-320/560, lock-live-onboard-360/600, pnr-notif-220/360 .webp) and width/height on the store badges, on every page. Re-run after any rebuild (safe to run twice). On /index.html (by hand): darker text colours for contrast (#5C6382 for grey notes, #B33417 coral chip text, #CF3A18 coral buttons and active checker tab, #D10000 red icon, #CF3A18 coral icon), footer h5 -> h2 and finder h6 -> h3 (marked data-fh, same look), and the "Get the app" link moved out of the Journey stages tablist. The pop-up button is #CF3A18 too (tools/add_video_popup.py).
+
+## Smaller stations list pages (26 Dec 2026)
+
+About 2,093 stations appear in train timetables but have no /station/<code>/ page. On the owner's instruction they get ONE LINE each (not a page) on 4 A-Z list pages /stations/more-1/ .. /stations/more-4/, built by `tools/build_minor_stations.py --write` from the timetables and the "Km from start" column of the train pages' facts block: "<Station> (<CODE>) lies between <A> and <B>, about N km from <nearer one>", where A and B are the nearest stops on the same train that have their own station page. Anchors are the lowercase code (#nhgj). The home page finder (tools/add_footer_finder.py) now also indexes these stations: it shows "Where is <station>?" (link to its line) and up to 12 trains that stop there. After any rebuild of the train / station pages run, in this order:
+   `python3 tools/build_minor_stations.py --write && python3 tools/add_footer_finder.py --write && python3 tools/optimize_images.py --write && python3 tools/add_video_popup.py --write`
+(add_footer_finder.py now writes the finder headings as h2/h3 data-fh, matching the 26 Dec heading fix.)

@@ -1152,7 +1152,8 @@ body.ck-noscroll{overflow:hidden}
         if(loading)return;loading=true;
         fetch('/search-index.json').then(function(r){return r.json()}).then(function(j){
           idx={t:j.t.map(function(x){return {k:x[0],n:x[1],h:(x[0]+' '+x[1]).toLowerCase()}}),
-               s:j.s.map(function(x){return {k:x[0],n:x[1],h:(x[0]+' '+x[1]).toLowerCase()}})};
+               s:j.s.map(function(x){return {k:x[0],n:x[1],tr:x[2]||null,pg:x[3]||0,h:(x[0]+' '+x[1]).toLowerCase()}})};
+          idx.tn={};idx.t.forEach(function(e){idx.tn[e.k]=e.n});
           loading=false;var w=wait;wait=[];w.forEach(function(f){f()});
         }).catch(function(){loading=false;wait=[];out.innerHTML='<p>Search could not load. Please try again.</p>'});
       }
@@ -1174,7 +1175,9 @@ body.ck-noscroll{overflow:hidden}
         if(raw.length<2){out.innerHTML='';return}
         load(function(){
           var toks=raw.split(/\s+/),st=rank(idx.s,toks,raw),tr=rank(idx.t,toks,raw),h='';
-          if(st.length)h+='<section><h3 data-fh="1">Stations</h3><div>'+st.map(function(e){return '<a href="/station/'+e.k.toLowerCase()+'/">'+esc(e.n)+' ('+esc(e.k)+')</a>'}).join('')+'</div></section>';
+          var withPage=st.filter(function(e){return !e.tr}),noPage=st.filter(function(e){return e.tr});
+          if(withPage.length)h+='<section><h3 data-fh="1">Stations</h3><div>'+withPage.map(function(e){return '<a href="/station/'+e.k.toLowerCase()+'/">'+esc(e.n)+' ('+esc(e.k)+')</a>'}).join('')+'</div></section>';
+          noPage.forEach(function(e){h+='<section><h3 data-fh="1">Trains at '+esc(e.n)+' ('+esc(e.k)+')</h3><div>'+(e.pg?'<a href="/stations/more-'+e.pg+'/#'+e.k.toLowerCase()+'">Where is '+esc(e.n)+'?</a>':'')+e.tr.map(function(n){return '<a href="/train/'+n+'/">'+esc(n+(idx.tn[n]?' '+idx.tn[n]:''))+'</a>'}).join('')+'</div></section>'});
           if(tr.length)h+='<section><h3 data-fh="1">Trains</h3><div>'+tr.map(function(e){return '<a href="/train/'+e.k+'/">'+esc(e.k+' '+e.n)+'</a>'}).join('')+'</div></section>';
           out.innerHTML=h||'<p>No station or train found for &ldquo;'+esc(q.value.trim())+'&rdquo;.</p>';
         });
