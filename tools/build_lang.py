@@ -265,6 +265,35 @@ def build(rel):
     s = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">', '', s)
     alt = '<link rel="alternate" hreflang="en" href="https://clearberth.app%s"><link rel="alternate" hreflang="%s" href="https://clearberth.app%s"><link rel="alternate" hreflang="x-default" href="https://clearberth.app%s">' % (en_url, LANG, hi_url, en_url)
     s = re.sub(r'(<link rel="canonical" href="[^"]*">)', r'\1' + alt, s, count=1)
+    s = add_alert_lang_notes(s)
+    return s
+
+
+# A note next to the alert / widget examples (27 Dec 2026, owner's choice):
+# journey alerts come in the chosen language; the widget and PNR Update stay English.
+ALERT_NOTE = {
+    'hi': 'ऐप में हिंदी चुनने पर यात्रा के अलर्ट (बोर्डिंग, पहुँचने और प्लेटफ़ॉर्म बदलने वाले) हिंदी में आते हैं। लॉक स्क्रीन विजेट और PNR अपडेट अभी अंग्रेज़ी में हैं।',
+    'mr': 'ॲपमध्ये मराठी निवडल्यावर प्रवासाचे अलर्ट (बोर्डिंग, पोहोचणं आणि प्लॅटफॉर्म बदल) मराठीत येतात. लॉक स्क्रीन विजेट आणि PNR अपडेट सध्या इंग्रजीत आहेत.',
+}
+
+
+def add_alert_lang_notes(s):
+    note = ('<p class="alertlang" style="max-width:640px;margin:18px auto 0;padding:10px 14px;border-radius:12px;'
+            'background:#FFF1EC;color:#8A2A12;font-size:15px;line-height:1.5;text-align:center">🔔 %s</p>' % ALERT_NOTE[LANG])
+    # home page: after the hero, in the features band, and in the lock-screen and alert sections
+    s = s.replace('</header>', note + '</header>', 1) if 'class="heropush"' in s else s
+    for marker in ('aria-labelledby="paths-h"', 'id="features"', 'aria-labelledby="f2h"', 'aria-labelledby="f3h"'):
+        i = s.find(marker)
+        if i < 0:
+            continue
+        j = s.find('</section>', i)
+        s = s[:j] + note + s[j:]
+    # Train kahan hai: under the lock-screen card block
+    i = s.find('<!--lockpromo-->')
+    if i >= 0:
+        j = s.find('<!--/lockpromo-->', i)
+        if j >= 0:
+            s = s[:j] + note + s[j:]
     return s
 
 
