@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build translated copies of English pages under /<lang>/.
 
-Usage: python3 tools/build_lang.py hi [--write]
+Usage: python3 tools/build_lang.py hi|mr [--write]
 
 Reads the English page, swaps every text block for its translation from
 tools/i18n/<lang>/units.json (keyed by the English text with tags replaced by
@@ -28,7 +28,17 @@ ATTR = json.load(open(os.path.join(D, 'attr_%s.json' % LANG)))
 JS = json.load(open(os.path.join(D, 'js_%s.json' % LANG)))
 
 MON = {'hi': {'January': 'जनवरी', 'February': 'फ़रवरी', 'March': 'मार्च', 'April': 'अप्रैल', 'May': 'मई', 'June': 'जून',
-              'July': 'जुलाई', 'August': 'अगस्त', 'September': 'सितंबर', 'October': 'अक्टूबर', 'November': 'नवंबर', 'December': 'दिसंबर'}}[LANG]
+              'July': 'जुलाई', 'August': 'अगस्त', 'September': 'सितंबर', 'October': 'अक्टूबर', 'November': 'नवंबर', 'December': 'दिसंबर'},
+       'mr': {'January': 'जानेवारी', 'February': 'फेब्रुवारी', 'March': 'मार्च', 'April': 'एप्रिल', 'May': 'मे', 'June': 'जून',
+              'July': 'जुलै', 'August': 'ऑगस्ट', 'September': 'सप्टेंबर', 'October': 'ऑक्टोबर', 'November': 'नोव्हेंबर', 'December': 'डिसेंबर'}}[LANG]
+LOCALE = {'hi': 'hi_IN', 'mr': 'mr_IN'}[LANG]
+# words used by the live-status and finder scripts
+JSW = {
+    'hi': {'late': "' लेट चल रही है'", 'ontime': 'समय पर', 'cancel': 'कैंसिल', 'now': 'अभी', 'dist': 'दूरी', 'about': 'लगभग ', 'km': ' किमी',
+           'cols': "['स्टेशन', 'पहुँचती है', 'चलती है', 'प्लेटफ़ॉर्म']", 'where': ' कहाँ है?', 'st': 'स्टेशन', 'tr': 'ट्रेनें'},
+    'mr': {'late': "' लेट धावत आहे'", 'ontime': 'वेळेवर', 'cancel': 'रद्द', 'now': 'आत्ता', 'dist': 'अंतर', 'about': 'सुमारे ', 'km': ' किमी',
+           'cols': "['स्टेशन', 'पोहोचते', 'सुटते', 'प्लॅटफॉर्म']", 'where': ' कुठे आहे?', 'st': 'स्टेशन', 'tr': 'ट्रेन'},
+}[LANG]
 
 PAGES = ['index.html', 'about/index.html', 'contact/index.html', 'train-kahan-hai/index.html', 'guides/index.html'] + \
     sorted(p for p in glob.glob('guides/*/index.html', root_dir=ROOT))
@@ -66,6 +76,10 @@ def tr_unit(ph):
     if ph in UNITS:
         return UNITS[ph]
     m = re.fullmatch(r'Last checked: (\d+) (\w+) (\d{4})\. Railway rules change, so confirm on IRCTC before you book or (cancel|travel)\.', ph)
+    if m and LANG == 'mr':
+        d, mo, y, w = m.groups()
+        return 'शेवटचं तपासलं: %s %s %s. रेल्वेचे नियम बदलत असतात, त्यामुळे %s IRCTC वर नक्की खात्री करा.' % (
+            d, MON[mo], y, 'बुक किंवा रद्द करण्याआधी' if w == 'cancel' else 'बुकिंग किंवा प्रवासाआधी')
     if m and LANG == 'hi':
         d, mo, y, w = m.groups()
         return 'आखिरी बार जाँचा गया: %s %s %s। रेलवे के नियम बदलते रहते हैं, इसलिए %s से पहले IRCTC पर ज़रूर पक्का कर लीजिए।' % (
@@ -195,18 +209,18 @@ def build(rel):
             h = JS[e]
             js = js.replace("'%s'" % e, "'%s'" % h)
             js = js.replace('"%s"' % e.replace('"', '\\"'), '"%s"' % h.replace('"', '\\"'))
+        w = JSW
+        js = js.replace("{ t: 'Running ' + hm(dm) + ' late'", "{ t: hm(dm) + " + w['late'])
+        js = js.replace("t: dm <= 0 ? 'On time' :", "t: dm <= 0 ? '%s' :" % w['ontime'])
+        js = js.replace("{ t: 'Cancelled', c: 'bad' }", "{ t: '%s', c: 'bad' }" % w['cancel'])
+        js = js.replace("row(rows, 'Now', now)", "row(rows, '%s', now)" % w['now'])
+        js = js.replace("row(rows, 'Distance', 'about ' + km + ' of ' + Math.round(a.total) + ' km')",
+                        "row(rows, '%s', '%s' + km + ' / ' + Math.round(a.total) + '%s')" % (w['dist'], w['about'], w['km']))
+        js = re.sub(r"\['Station', '[^']*', '[^']*', 'Plat\.'\]", lambda _m: w['cols'], js)
+        js = js.replace("'\">Where is '+esc(e.n)+'?</a>'", "'\">'+esc(e.n)+'%s</a>'" % w['where'])
+        js = js.replace('data-fh="1">Stations</h3>', 'data-fh="1">%s</h3>' % w['st']).replace('data-fh="1">Trains</h3>', 'data-fh="1">%s</h3>' % w['tr'])
         if LANG == 'hi':
-            js = js.replace("{ t: 'Running ' + hm(dm) + ' late'", "{ t: hm(dm) + ' लेट चल रही है'")
-            js = js.replace("t: dm <= 0 ? 'On time' :", "t: dm <= 0 ? 'समय पर' :")
-            js = js.replace("{ t: 'Cancelled', c: 'bad' }", "{ t: 'कैंसिल', c: 'bad' }")
-            js = js.replace("row(rows, 'Now', now)", "row(rows, 'अभी', now)")
-            js = js.replace("row(rows, 'Distance', 'about ' + km + ' of ' + Math.round(a.total) + ' km')",
-                            "row(rows, 'दूरी', 'लगभग ' + km + ' / ' + Math.round(a.total) + ' किमी')")
-            js = js.replace("['Station', 'Arrives', 'Departs', 'Plat.']", "['स्टेशन', 'पहुँचती है', 'चलती है', 'प्लेटफ़ॉर्म']")
-            js = js.replace("['Station', 'पहुँचती है', 'चलती है', 'Plat.']", "['स्टेशन', 'पहुँचती है', 'चलती है', 'प्लेटफ़ॉर्म']")
-            js = js.replace("'\">Where is '+esc(e.n)+'?</a>'", "'\">'+esc(e.n)+' कहाँ है?</a>'")
-            js = js.replace('data-fh="1">Stations</h3>', 'data-fh="1">स्टेशन</h3>').replace('data-fh="1">Trains</h3>', 'data-fh="1">ट्रेनें</h3>')
-            # finder links point to the Hindi train pages that exist
+            # finder links point to the Hindi train pages (there are no /mr/train/ pages)
             js = js.replace("'<a href=\"/train/'", "'<a href=\"/%s/train/'" % LANG)
         return js
     s = re.sub(r'<script>.*?</script>', jsrep, s, flags=re.S)
@@ -222,7 +236,7 @@ def build(rel):
                   '<link rel="canonical" href="https://clearberth.app%s">' % hi_url)
     s = re.sub(r'<meta property="og:url" content="https://clearberth.app%s">' % re.escape(en_url),
                '<meta property="og:url" content="https://clearberth.app%s">' % hi_url, s)
-    s = re.sub(r'<meta property="og:locale" content="[^"]*">', '<meta property="og:locale" content="hi_IN">', s)
+    s = re.sub(r'<meta property="og:locale" content="[^"]*">', '<meta property="og:locale" content="%s">' % LOCALE, s)
 
     # 6. links and relative assets
     def href(m):

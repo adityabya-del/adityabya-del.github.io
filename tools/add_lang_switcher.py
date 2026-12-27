@@ -13,8 +13,9 @@ import glob, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WRITE = '--write' in sys.argv
-LANGS = [('en', 'English'), ('hi', 'हिन्दी'), ('bn', 'বাংলা'), ('as', 'অসমীয়া'), ('te', 'తెలుగు'),
-         ('ta', 'தமிழ்'), ('ml', 'മലയാളം'), ('gu', 'ગુજરાતી'), ('mr', 'मराठी'), ('kn', 'ಕನ್ನಡ'), ('pa', 'ਪੰਜਾਬੀ')]
+LANGS = [('en', 'English'), ('hi', 'हिन्दी (Hindi)'), ('bn', 'বাংলা (Bengali)'), ('as', 'অসমীয়া (Assamese)'), ('te', 'తెలుగు (Telugu)'),
+         ('ta', 'தமிழ் (Tamil)'), ('ml', 'മലയാളം (Malayalam)'), ('gu', 'ગુજરાતી (Gujarati)'), ('mr', 'मराठी (Marathi)'), ('kn', 'ಕನ್ನಡ (Kannada)'),
+         ('pa', 'ਪੰਜਾਬੀ (Punjabi)')]
 CODES = [c for c, _ in LANGS if c != 'en']
 STYLE_OLD = ('font:inherit;font-size:14px;line-height:1.2;padding:7px 26px 7px 10px;border:1px solid #CDD2E6;border-radius:999px;'
          'background:#fff url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2710%27 height=%276%27%3E%3Cpath d=%27M0 0l5 6 5-6z%27 fill=%27%235C6382%27/%3E%3C/svg%3E") no-repeat right 10px center;'
