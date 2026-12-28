@@ -32,8 +32,10 @@ MON = {'hi': {'January': 'जनवरी', 'February': 'फ़रवरी', 'M
        'mr': {'January': 'जानेवारी', 'February': 'फेब्रुवारी', 'March': 'मार्च', 'April': 'एप्रिल', 'May': 'मे', 'June': 'जून',
               'July': 'जुलै', 'August': 'ऑगस्ट', 'September': 'सप्टेंबर', 'October': 'ऑक्टोबर', 'November': 'नोव्हेंबर', 'December': 'डिसेंबर'},
        'bn': {'January': 'জানুয়ারি', 'February': 'ফেব্রুয়ারি', 'March': 'মার্চ', 'April': 'এপ্রিল', 'May': 'মে', 'June': 'জুন',
-              'July': 'জুলাই', 'August': 'আগস্ট', 'September': 'সেপ্টেম্বর', 'October': 'অক্টোবর', 'November': 'নভেম্বর', 'December': 'ডিসেম্বর'}}[LANG]
-LOCALE = {'hi': 'hi_IN', 'mr': 'mr_IN', 'bn': 'bn_IN'}[LANG]
+              'July': 'জুলাই', 'August': 'আগস্ট', 'September': 'সেপ্টেম্বর', 'October': 'অক্টোবর', 'November': 'নভেম্বর', 'December': 'ডিসেম্বর'},
+       'te': {'January': 'జనవరి', 'February': 'ఫిబ్రవరి', 'March': 'మార్చి', 'April': 'ఏప్రిల్', 'May': 'మే', 'June': 'జూన్',
+              'July': 'జూలై', 'August': 'ఆగస్టు', 'September': 'సెప్టెంబర్', 'October': 'అక్టోబర్', 'November': 'నవంబర్', 'December': 'డిసెంబర్'}}[LANG]
+LOCALE = {'hi': 'hi_IN', 'mr': 'mr_IN', 'bn': 'bn_IN', 'te': 'te_IN'}[LANG]
 # words used by the live-status and finder scripts
 JSW = {
     'hi': {'late': "' लेट चल रही है'", 'ontime': 'समय पर', 'cancel': 'कैंसिल', 'now': 'अभी', 'dist': 'दूरी', 'about': 'लगभग ', 'km': ' किमी',
@@ -42,6 +44,8 @@ JSW = {
            'cols': "['स्टेशन', 'पोहोचते', 'सुटते', 'प्लॅटफॉर्म']", 'where': ' कुठे आहे?', 'st': 'स्टेशन', 'tr': 'ट्रेन'},
     'bn': {'late': "' দেরিতে চলছে'", 'ontime': 'সময়মতো', 'cancel': 'বাতিল', 'now': 'এখন', 'dist': 'দূরত্ব', 'about': 'প্রায় ', 'km': ' কিমি',
            'cols': "['স্টেশন', 'পৌঁছায়', 'ছাড়ে', 'প্ল্যাটফর্ম']", 'where': ' কোথায়?', 'st': 'স্টেশন', 'tr': 'ট্রেন'},
+    'te': {'late': "' ఆలస్యంగా నడుస్తోంది'", 'ontime': 'సమయానికి', 'cancel': 'రద్దు', 'now': 'ఇప్పుడు', 'dist': 'దూరం', 'about': 'సుమారు ', 'km': ' కిమీ',
+           'cols': "['స్టేషన్', 'చేరుతుంది', 'బయలుదేరుతుంది', 'ప్లాట్‌ఫారమ్']", 'where': ' ఎక్కడ ఉంది?', 'st': 'స్టేషన్లు', 'tr': 'రైళ్లు'},
 }[LANG]
 
 PAGES = ['index.html', 'about/index.html', 'contact/index.html', 'train-kahan-hai/index.html', 'guides/index.html'] + \
@@ -84,6 +88,10 @@ def tr_unit(ph):
         d, mo, y, w = m.groups()
         return 'शेवटचं तपासलं: %s %s %s. रेल्वेचे नियम बदलत असतात, त्यामुळे %s IRCTC वर नक्की खात्री करा.' % (
             d, MON[mo], y, 'बुक किंवा रद्द करण्याआधी' if w == 'cancel' else 'बुकिंग किंवा प्रवासाआधी')
+    if m and LANG == 'te':
+        d, mo, y, w = m.groups()
+        return 'చివరిసారి చెక్ చేసింది: %s %s %s. రైల్వే నియమాలు మారుతుంటాయి, కాబట్టి %s ముందు IRCTCలో తప్పకుండా నిర్ధారించుకోండి.' % (
+            d, MON[mo], y, 'బుక్ లేదా రద్దు చేసే' if w == 'cancel' else 'బుకింగ్ లేదా ప్రయాణానికి')
     if m and LANG == 'bn':
         d, mo, y, w = m.groups()
         return 'শেষবার দেখা হয়েছে: %s %s %s। রেলের নিয়ম বদলায়, তাই %s আগে IRCTC-তে অবশ্যই মিলিয়ে নিন।' % (
@@ -234,7 +242,7 @@ def build(rel):
     s = re.sub(r'<script>.*?</script>', jsrep, s, flags=re.S)
 
     # Devanagari and Bengali script need more line height and no negative letter spacing
-    if LANG in ('hi', 'mr', 'bn'):
+    if LANG in ('hi', 'mr', 'bn', 'te'):
         css = ('<!--i18n-css--><style>html[lang=%s] h1,html[lang=%s] h2,html[lang=%s] h3{line-height:1.3!important;letter-spacing:0!important}'
                'html[lang=%s] body{line-height:1.7}</style><!--/i18n-css-->') % ((LANG,) * 4)
         s = s.replace('</head>', css + '</head>', 1)
@@ -282,6 +290,7 @@ def build(rel):
 ALERT_NOTE = {
     'hi': 'ऐप में हिंदी चुनने पर यात्रा के अलर्ट (बोर्डिंग, पहुँचने और प्लेटफ़ॉर्म बदलने वाले) हिंदी में आते हैं। लॉक स्क्रीन विजेट और PNR अपडेट अभी अंग्रेज़ी में हैं।',
     'bn': 'অ্যাপে বাংলা বেছে নিলে যাত্রার অ্যালার্ট (বোর্ডিং, পৌঁছানো আর প্ল্যাটফর্ম বদল) বাংলায় আসে। লক স্ক্রিন উইজেট আর PNR আপডেট এখনও ইংরেজিতে।',
+    'te': 'యాప్‌లో తెలుగు ఎంచుకుంటే ప్రయాణ అలర్ట్‌లు (బోర్డింగ్, చేరుకోవడం, ప్లాట్‌ఫారమ్ మార్పు) తెలుగులో వస్తాయి. లాక్ స్క్రీన్ విడ్జెట్, PNR అప్‌డేట్ ప్రస్తుతం ఇంగ్లీష్‌లోనే ఉన్నాయి.',
     'mr': 'ॲपमध्ये मराठी निवडल्यावर प्रवासाचे अलर्ट (बोर्डिंग, पोहोचणं आणि प्लॅटफॉर्म बदल) मराठीत येतात. लॉक स्क्रीन विजेट आणि PNR अपडेट सध्या इंग्रजीत आहेत.',
 }
 
