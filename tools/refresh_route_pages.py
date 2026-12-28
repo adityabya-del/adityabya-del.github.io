@@ -36,7 +36,7 @@ def load_trains():
         rows = re.findall(r'<tr><td>(.*?) <small>\((.*?)\)</small></td><td>(.*?)</td><td>(.*?)</td><td>(\d+)</td></tr>', s)
         st = []
         for a, c, ar, dp, d in rows:
-            st.append(dict(name=html.unescape(a), code=c, arr=None if ar == 'Start' else ar,
+            st.append(dict(name=html.unescape(re.sub(r'<[^>]+>', '', a)), code=c, arr=None if ar == 'Start' else ar,
                            dep=None if dp == 'End' else dp, day=int(d)))
         T[n] = (html.unescape(h.group(2)), st)
     return T
