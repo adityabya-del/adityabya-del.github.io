@@ -159,6 +159,11 @@ The 38 /hi/ pages are in sitemap.xml.
 The same 38 pages also exist in Marathi under /mr/ (everyday spoken Marathi in Devanagari; numbers, fees, times and dates exactly as on the English page), built by `tools/build_lang.py mr --write` from `tools/i18n/mr/` (units.json, attr_mr.json, js_mr.json). There are no /mr/train/ pages, so the Marathi finder links to the English /train/ pages. The drop-down shows each language as "native name (English name)", e.g. "मराठी (Marathi)". The 38 /mr/ pages are in sitemap.xml. After ANY English page change or tool run, run LAST, in this order:
    `python3 tools/build_lang.py hi --write && python3 tools/build_lang.py mr --write && python3 tools/add_video_popup.py --write && python3 tools/add_lang_switcher.py --write`
 
+## Bengali website (28 Dec 2026)
+
+The same 38 pages also exist in Bengali under /bn/ (everyday spoken Bengali; numbers, fees, times and dates exactly as on the English page), built by `tools/build_lang.py bn --write` from `tools/i18n/bn/` (units.json, attr_bn.json, js_bn.json). Like Marathi, there are no /bn/train/ pages. The 38 /bn/ pages are in sitemap.xml. The ₹29 ad-gate pop-up (index.html, train-kahan-hai, pnr-status) and the how-to video pop-up have Bengali text too. After ANY English page change or tool run, run LAST, in this order:
+   `python3 tools/build_lang.py hi --write && python3 tools/build_lang.py mr --write && python3 tools/build_lang.py bn --write && python3 tools/add_video_popup.py --write && python3 tools/add_lang_switcher.py --write`
+
 ## Alert-language note on Hindi and Marathi pages (27 Dec 2026)
 
 On the owner's choice, Hindi and Marathi pages say next to the alert / widget examples (class="alertlang") that journey alerts (boarding, arrival, platform change) come in the chosen language, while the lock-screen widget and the PNR Update push are still English. build_lang.py adds it (add_alert_lang_notes: home page hero, paths, features, f2, f3 sections; Train kahan hai under the lock card). The hand-made /hi/pnr-status/ and /hi/lock-screen-train-alerts/ have it by hand; if add_lock_promo.py rewrites those blocks, put it back. If the app's widget or PNR Update push become Hindi/Marathi, change ALERT_NOTE.
