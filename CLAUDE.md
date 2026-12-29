@@ -169,6 +169,11 @@ The same 38 pages also exist in Bengali under /bn/ (everyday spoken Bengali; num
 The same 38 pages also exist in Telugu under /te/, built by `tools/build_lang.py te --write` from `tools/i18n/te/` (units.json, attr_te.json, js_te.json), like Bengali. No /te/train/ pages. In sitemap.xml. Ad-gate and video pop-up have Telugu text. After ANY English page change or tool run, run LAST, in this order:
    `python3 tools/build_lang.py hi --write && python3 tools/build_lang.py mr --write && python3 tools/build_lang.py bn --write && python3 tools/build_lang.py te --write && python3 tools/add_video_popup.py --write && python3 tools/add_lang_switcher.py --write`
 
+## Gujarati website (29 Dec 2026)
+
+The same 38 pages also exist in Gujarati under /gu/, built by `tools/build_lang.py gu --write` from `tools/i18n/gu/` (units.json, attr_gu.json, js_gu.json), like Telugu. No /gu/train/ pages. In sitemap.xml. Ad-gate and video pop-up have Gujarati text. After ANY English page change or tool run, run LAST, in this order:
+   `python3 tools/build_lang.py hi --write && python3 tools/build_lang.py mr --write && python3 tools/build_lang.py bn --write && python3 tools/build_lang.py te --write && python3 tools/build_lang.py gu --write && python3 tools/add_video_popup.py --write && python3 tools/add_lang_switcher.py --write`
+
 ## Alert-language note on Hindi and Marathi pages (27 Dec 2026)
 
 On the owner's choice, Hindi and Marathi pages say next to the alert / widget examples (class="alertlang") that journey alerts (boarding, arrival, platform change) come in the chosen language, while the lock-screen widget and the PNR Update push are still English. build_lang.py adds it (add_alert_lang_notes: home page hero, paths, features, f2, f3 sections; Train kahan hai under the lock card). The hand-made /hi/pnr-status/ and /hi/lock-screen-train-alerts/ have it by hand; if add_lock_promo.py rewrites those blocks, put it back. If the app's widget or PNR Update push become Hindi/Marathi, change ALERT_NOTE.
