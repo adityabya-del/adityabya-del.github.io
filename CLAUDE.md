@@ -187,7 +187,7 @@ The same 38 pages also exist in Malayalam under /ml/, built by `tools/build_lang
 ## Punjabi website (30 Dec 2026)
 
 The same 38 pages also exist in Punjabi (Gurmukhi script) under /pa/, built by `tools/build_lang.py pa --write` from `tools/i18n/pa/` (units.json, attr_pa.json, js_pa.json), like Malayalam. No /pa/train/ pages. In sitemap.xml. Ad-gate and video pop-up have Punjabi text. Punjabi text uses the typographic apostrophe (’, as in ’ਤੇ), never the ASCII ', so it is safe inside the pages' single-quoted JS strings. After ANY English page change or tool run, run LAST, in this order:
-   `python3 tools/build_lang.py hi --write && python3 tools/build_lang.py mr --write && python3 tools/build_lang.py bn --write && python3 tools/build_lang.py te --write && python3 tools/build_lang.py gu --write && python3 tools/build_lang.py kn --write && python3 tools/build_lang.py ml --write && python3 tools/build_lang.py pa --write && python3 tools/add_video_popup.py --write && python3 tools/add_lang_switcher.py --write`
+   `python3 tools/build_lang.py hi --write && python3 tools/build_lang.py mr --write && python3 tools/build_lang.py bn --write && python3 tools/build_lang.py te --write && python3 tools/build_lang.py gu --write && python3 tools/build_lang.py kn --write && python3 tools/build_lang.py ml --write && python3 tools/build_lang.py pa --write && python3 tools/add_video_popup.py --write && python3 tools/add_video_link.py --write && python3 tools/add_lang_switcher.py --write`
 
 ## Alert-language note on Hindi and Marathi pages (27 Dec 2026)
 
@@ -196,3 +196,9 @@ On the owner's choice, Hindi and Marathi pages say next to the alert / widget ex
 ## Route pages restored from the 404 report (28 Dec 2026)
 
 Search Console's 404 list (271 route URLs) had 5 routes that no longer existed (bardhaman-to-kamakhya, dibrugarh-to-new-delhi, guwahati-to-barsoi-jn, kiul-jn-to-aligarh-jn, mumbai-csmt-to-madgaon-jn); the other 266 already return 200. The 5 were rebuilt from the current train pages (built like the other restored routes: noindex,follow, in the sitemap), then add_unique_facts.py --only route, add_faq_schema.py and add_internal_links.py were run. guwahati-to-kanpur-central and new-delhi-to-narmadapuram, which had a wrong "no direct train" placeholder (24 Dec), now list their real trains. Cause of that mistake: tools/refresh_route_pages.py read station names with the station links added on 13 Nov, so it found no trains; it now strips the links. Note: add_faq_schema.py adds one blank line to every page each run; revert files whose only change is blank lines before committing.
+
+## "Videos" link in the top bar of every page (31 Dec 2026)
+
+On the owner's instruction, `tools/add_video_link.py` puts a link to /how-to-videos/ (marker `<!--vidlink-->`, class "vidlink") in the top bar of every page, just before "Get the app", so visitors who closed the how-to pop-up can still find the videos. Text follows the page language (Videos, वीडियो, व्हिडिओ, ভিডিও, వీడియోలు, વીડિયો, ವೀಡಿಯೊ, വീഡിയോ, ਵੀਡੀਓ). On screens up to 560px wide, and in the full menu bar (home pages) except English pages wider than 1060px, it shows as a round coral play button (same colour as the pop-up button); the CSS also tightens the bar slightly there so everything fits on one line. Not added on /how-to-videos/ itself. build_lang.py puts the English word back on /xx/ pages, so it must run AFTER build_lang.py (it is in the language chain above). After any rebuild run:
+   `python3 tools/add_video_link.py --write`
+Safe to run twice (replaces its own block).
