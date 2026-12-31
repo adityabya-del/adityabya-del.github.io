@@ -68,9 +68,11 @@ CSS = ('<style>'
  '.ftb input::placeholder{color:#8A8F96;opacity:1}'
  '.ftb-sw{flex:none;width:48px;height:48px;border:0;background:none;cursor:pointer;color:#1B2A3A;display:flex;align-items:center;justify-content:center}'
  '.ftb-dt{flex:1.1;position:relative;background:#fff;min-height:62px;display:flex;align-items:center}'
- '.ftb-dt span{position:absolute;left:22px;font-size:20px;color:#8A8F96;pointer-events:none}'
- '.ftb-dt input{width:100%;height:62px;border:0;outline:0;background:none;padding:0 18px 0 22px;font:400 19px Inter,system-ui,sans-serif;color:#1B1B1B}'
- '.ftb-dt.empty input{color:transparent}.ftb-dt:not(.empty) span{display:none}'
+ '.ftb-dt span{position:absolute;left:22px;font-size:20px;color:#1B1B1B;pointer-events:none}.ftb-dt.empty span{color:#8A8F96}'
+ '.ftb-dt input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;font-size:16px}'
+ '.ftb-dt:focus-within{outline:3px solid #3E7CA8;outline-offset:2px}'
+ '.ftb-dt::after{content:"";position:absolute;right:18px;width:20px;height:20px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%231B2A3A%27 stroke-width=%272%27%3E%3Crect x=%273%27 y=%275%27 width=%2718%27 height=%2716%27 rx=%272%27/%3E%3Cpath d=%27M3 10h18M8 3v4M16 3v4%27/%3E%3C/svg%3E") center/contain no-repeat}'
+ 
  '.ftb-go{flex:.85;min-height:62px;border:0;background:#138808;color:#fff;font:600 17px Inter,system-ui,sans-serif;text-transform:uppercase;cursor:pointer;padding:0 18px}html[lang=en] .ftb-go{letter-spacing:.12em}'
  '.ftb-go:hover{background:#0F6E06}'
  '.ftb-r2{display:flex;gap:16px;align-items:center;margin-top:22px;flex-wrap:wrap}'
@@ -83,7 +85,7 @@ CSS = ('<style>'
  '.ftb-row{flex-direction:column;gap:12px}.ftb-od{flex-direction:column;align-items:stretch;position:relative}'
  '.ftb-od input{flex:none;height:54px;font-size:18px;padding-right:60px}.ftb-od input+input{border-top:1px solid #E1E4E8}'
  '.ftb-sw{position:absolute;right:6px;top:30px;background:#fff;border-radius:50%;transform:rotate(90deg)}'
- '.ftb-dt,.ftb-dt input,.ftb-go{min-height:54px;height:54px}.ftb-dt span,.ftb-dt input{font-size:18px}.ftb-r2{margin-top:14px}}'
+ '.ftb-dt,.ftb-dt input,.ftb-go{min-height:54px;height:54px}.ftb-dt span{font-size:18px}.ftb-r2{margin-top:14px}}'
  '</style>')
 
 SWAP_SVG = ('<svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.4" '
@@ -96,7 +98,8 @@ function load(){if(st)return;st=[];fetch('/search-index.json').then(function(r){
 a.addEventListener('focus',load);c.addEventListener('focus',load);
 function code(v){v=(v||'').trim();var m=v.match(/\(([A-Za-z]{2,5})\)\s*$/);if(m)return m[1].toUpperCase();if(/^[A-Za-z]{2,5}$/.test(v)){var u=v.toUpperCase();if(!st||!st.length||st.some(function(s){return s[0]===u}))return u}
 var l=v.toLowerCase();if(st)for(var i=0;i<st.length;i++)if(st[i][1].toLowerCase()===l)return st[i][0];return ''}
-function dd(){dw.classList.toggle('empty',!d.value)}d.addEventListener('input',dd);d.addEventListener('change',dd);dd();
+var sp=dw.querySelector('span');function dd(){var v=d.value,m=v.match(/^(\d{4})-(\d{2})-(\d{2})$/);dw.classList.toggle('empty',!m);sp.textContent=m?m[3]+'/'+m[2]+'/'+m[1]:sp.dataset.ph}
+d.addEventListener('click',function(){try{d.showPicker&&d.showPicker()}catch(x){}});d.addEventListener('input',dd);d.addEventListener('change',dd);dd();
 var t=new Date(),p=function(n){return(n<10?'0':'')+n};d.min=t.getFullYear()+'-'+p(t.getMonth()+1)+'-'+p(t.getDate());
 b.querySelector('.ftb-sw').addEventListener('click',function(){var x=a.value;a.value=c.value;c.value=x});
 f.addEventListener('submit',function(ev){ev.preventDefault();var x=code(a.value),y=code(c.value);
@@ -131,13 +134,13 @@ def band(lang, rel):
             '<input name="from" list="ftbSt" autocomplete="off" placeholder="%s" aria-label="%s">'
             '<button type="button" class="ftb-sw" aria-label="%s" title="%s">%s</button>'
             '<input name="to" list="ftbSt" autocomplete="off" placeholder="%s" aria-label="%s"></div>'
-            '<label class="ftb-dt empty"><span>%s</span><input name="date" type="date" aria-label="%s"></label>'
+            '<label class="ftb-dt empty"><span data-ph="%s">%s</span><input name="date" type="date" aria-label="%s"></label>'
             '<button class="ftb-go" type="submit">%s</button></div>'
             '<div class="ftb-r2"><div class="ftb-q"><label for="ftbQ">%s</label><select id="ftbQ" name="quota">%s</select></div>'
             '<p class="ftb-err" role="alert"></p></div><datalist id="ftbSt"></datalist></form></div></section>%s<!--/findtrains-->') % (
         CSS, a(s['tab']), home, s['tab'], pnr, s['pnr'], live, s['live'], home, a(s['err']), a(s['same']),
         a(s['fr']), a(s['fr']), a(s['swap']), a(s['swap']), SWAP_SVG, a(s['to']), a(s['to']),
-        s['date'], a(s['date']), s['btn'], s['quota'], opts, JS)
+        a(s['date']), s['date'], a(s['date']), s['btn'], s['quota'], opts, JS)
 
 
 def is_home(rel):
