@@ -407,6 +407,7 @@ footer a:hover{color:#fff}
 .ck-msg{padding:14px 16px;border-radius:14px;background:var(--mist);color:var(--ink);font-size:15px}
 .ck-msg.err{background:var(--coral-tint)}
 .ck-msg.go{background:#00A651;color:#fff;font-weight:600}
+.btn.used,.ck-classes button.used{opacity:.4;filter:grayscale(.7);cursor:not-allowed;box-shadow:none;pointer-events:none}
 .ck-load{display:flex;align-items:center;gap:10px;color:var(--text);font-size:15px}
 .ck-load i{width:18px;height:18px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--indigo);animation:ckspin .8s linear infinite}
 @keyframes ckspin{to{transform:rotate(360deg)}}
@@ -1526,7 +1527,9 @@ body.ck-noscroll{overflow:hidden}
 
   // gate -> request -> render. A failed request keeps the credit (retry is free).
   function seatsUsed() { try { var t = +localStorage.getItem('cbSearchAt'); return t && Date.now() - t < 864e5; } catch (e) { return false; } }
-  function markSeats() { try { localStorage.setItem('cbSearchAt', String(Date.now())); } catch (e) {} }
+  function markSeats() { try { localStorage.setItem('cbSearchAt', String(Date.now())); } catch (e) {} setTimeout(lockSeats, 0); }
+  // After the one search: Find trains and the class buttons are washed out and cannot be tapped.
+  function lockSeats() { var b = $('ckSeatsForm').querySelector('[type=submit]'); b.disabled = true; b.classList.add('used'); Array.prototype.forEach.call(document.querySelectorAll('#ckSeatsOut .ck-classes button'), function (x) { x.disabled = true; x.classList.add('used'); }); }
   function run(kind, quota, out, payload, render) {
     // 31 Dec 2026 (owner): one train search per visitor; after it, more searches and seat taps go to the app.
     if ((kind === 'between' || kind === 'klass') && seatsUsed()) { msg(out, limitText({ status: 429 }), 'go'); appNote(out); return Promise.resolve(); }
@@ -1544,6 +1547,7 @@ body.ck-noscroll{overflow:hidden}
     });
   }
   var HICCUP = 'ഞങ്ങളുടെ സെർവറിൽ ചെറിയൊരു പ്രശ്നമുണ്ടായി. ദയവായി ബട്ടൺ വീണ്ടും അമർത്തുക.';
+  if (seatsUsed()) { lockSeats(); msg($('ckSeatsOut'), limitText({ status: 429 }), 'go'); appNote($('ckSeatsOut')); }
 
   /* ---------- PNR ---------- */
   $('ckPnrForm').addEventListener('submit', function (e) {

@@ -21,31 +21,31 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LANGS = ['hi', 'mr', 'bn', 'te', 'gu', 'kn', 'ml', 'pa']
 
 T = {
- 'en': dict(tab='Find trains', pnr='PNR status', live='Where is my train', fr='From', to='To', date='Depart Date',
+ 'en': dict(app='Please download the app and check in the app.', tab='Find trains', pnr='PNR status', live='Where is my train', fr='From', to='To', date='Depart Date',
             quota='Quota', q=['General', 'Tatkal', 'Premium Tatkal', 'Ladies', 'Senior citizen'], btn='Find trains',
             swap='Swap stations', err='Choose both stations from the list and a date.', same='Choose two different stations.'),
- 'hi': dict(tab='ट्रेन खोजें', pnr='PNR स्टेटस', live='ट्रेन कहाँ है', fr='कहाँ से', to='कहाँ तक', date='यात्रा की तारीख',
+ 'hi': dict(app='कृपया ऐप डाउनलोड करें और ऐप में चेक करें।', tab='ट्रेन खोजें', pnr='PNR स्टेटस', live='ट्रेन कहाँ है', fr='कहाँ से', to='कहाँ तक', date='यात्रा की तारीख',
             quota='कोटा', q=['सामान्य', 'तत्काल', 'प्रीमियम तत्काल', 'महिला', 'सीनियर सिटीजन'], btn='ट्रेन खोजें',
             swap='स्टेशन बदलें', err='लिस्ट से दोनों स्टेशन और तारीख चुनें।', same='दो अलग स्टेशन चुनें।'),
- 'mr': dict(tab='ट्रेन शोधा', pnr='PNR स्टेटस', live='ट्रेन कुठे आहे', fr='कुठून', to='कुठे', date='प्रवासाची तारीख',
+ 'mr': dict(app='कृपया ॲप डाउनलोड करा आणि ॲपमध्ये तपासा.', tab='ट्रेन शोधा', pnr='PNR स्टेटस', live='ट्रेन कुठे आहे', fr='कुठून', to='कुठे', date='प्रवासाची तारीख',
             quota='कोटा', q=['सामान्य', 'तत्काळ', 'प्रीमियम तत्काळ', 'महिला', 'ज्येष्ठ नागरिक'], btn='ट्रेन शोधा',
             swap='स्टेशन अदलाबदल करा', err='यादीतून दोन्ही स्टेशन आणि तारीख निवडा.', same='दोन वेगळी स्टेशन निवडा.'),
- 'bn': dict(tab='ট্রেন খুঁজুন', pnr='PNR স্ট্যাটাস', live='ট্রেন কোথায়', fr='কোথা থেকে', to='কোথায়', date='যাত্রার তারিখ',
+ 'bn': dict(app='অনুগ্রহ করে অ্যাপটি ডাউনলোড করুন এবং অ্যাপে দেখুন।', tab='ট্রেন খুঁজুন', pnr='PNR স্ট্যাটাস', live='ট্রেন কোথায়', fr='কোথা থেকে', to='কোথায়', date='যাত্রার তারিখ',
             quota='কোটা', q=['সাধারণ', 'তৎকাল', 'প্রিমিয়াম তৎকাল', 'মহিলা', 'প্রবীণ নাগরিক'], btn='ট্রেন খুঁজুন',
             swap='স্টেশন বদলান', err='তালিকা থেকে দুটি স্টেশন আর তারিখ বেছে নিন।', same='দুটি আলাদা স্টেশন বেছে নিন।'),
- 'te': dict(tab='రైళ్లు వెతకండి', pnr='PNR స్టేటస్', live='రైలు ఎక్కడ ఉంది', fr='ఎక్కడి నుంచి', to='ఎక్కడికి', date='ప్రయాణ తేదీ',
+ 'te': dict(app='దయచేసి యాప్ డౌన్\u200cలోడ్ చేసి, యాప్\u200cలో చెక్ చేయండి.', tab='రైళ్లు వెతకండి', pnr='PNR స్టేటస్', live='రైలు ఎక్కడ ఉంది', fr='ఎక్కడి నుంచి', to='ఎక్కడికి', date='ప్రయాణ తేదీ',
             quota='కోటా', q=['జనరల్', 'తత్కాల్', 'ప్రీమియం తత్కాల్', 'మహిళలు', 'సీనియర్ సిటిజన్'], btn='రైళ్లు వెతకండి',
             swap='స్టేషన్లు మార్చండి', err='జాబితా నుంచి రెండు స్టేషన్లు, తేదీ ఎంచుకోండి.', same='రెండు వేర్వేరు స్టేషన్లు ఎంచుకోండి.'),
- 'gu': dict(tab='ટ્રેન શોધો', pnr='PNR સ્ટેટસ', live='ટ્રેન ક્યાં છે', fr='ક્યાંથી', to='ક્યાં સુધી', date='મુસાફરીની તારીખ',
+ 'gu': dict(app='કૃપા કરીને ઍપ ડાઉનલોડ કરો અને ઍપમાં ચેક કરો.', tab='ટ્રેન શોધો', pnr='PNR સ્ટેટસ', live='ટ્રેન ક્યાં છે', fr='ક્યાંથી', to='ક્યાં સુધી', date='મુસાફરીની તારીખ',
             quota='ક્વોટા', q=['જનરલ', 'તત્કાલ', 'પ્રીમિયમ તત્કાલ', 'મહિલા', 'સિનિયર સિટીઝન'], btn='ટ્રેન શોધો',
             swap='સ્ટેશન બદલો', err='યાદીમાંથી બંને સ્ટેશન અને તારીખ પસંદ કરો.', same='બે અલગ સ્ટેશન પસંદ કરો.'),
- 'kn': dict(tab='ರೈಲು ಹುಡುಕಿ', pnr='PNR ಸ್ಥಿತಿ', live='ರೈಲು ಎಲ್ಲಿದೆ', fr='ಎಲ್ಲಿಂದ', to='ಎಲ್ಲಿಗೆ', date='ಪ್ರಯಾಣದ ದಿನಾಂಕ',
+ 'kn': dict(app='ದಯವಿಟ್ಟು ಆ್ಯಪ್ ಡೌನ್\u200cಲೋಡ್ ಮಾಡಿ ಮತ್ತು ಆ್ಯಪ್\u200cನಲ್ಲಿ ಪರಿಶೀಲಿಸಿ.', tab='ರೈಲು ಹುಡುಕಿ', pnr='PNR ಸ್ಥಿತಿ', live='ರೈಲು ಎಲ್ಲಿದೆ', fr='ಎಲ್ಲಿಂದ', to='ಎಲ್ಲಿಗೆ', date='ಪ್ರಯಾಣದ ದಿನಾಂಕ',
             quota='ಕೋಟಾ', q=['ಸಾಮಾನ್ಯ', 'ತತ್ಕಾಲ್', 'ಪ್ರೀಮಿಯಂ ತತ್ಕಾಲ್', 'ಮಹಿಳೆಯರು', 'ಹಿರಿಯ ನಾಗರಿಕರು'], btn='ರೈಲು ಹುಡುಕಿ',
             swap='ನಿಲ್ದಾಣಗಳನ್ನು ಬದಲಿಸಿ', err='ಪಟ್ಟಿಯಿಂದ ಎರಡೂ ನಿಲ್ದಾಣಗಳು ಮತ್ತು ದಿನಾಂಕ ಆಯ್ಕೆಮಾಡಿ.', same='ಎರಡು ಬೇರೆ ನಿಲ್ದಾಣಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ.'),
- 'ml': dict(tab='ട്രെയിൻ തിരയുക', pnr='PNR സ്റ്റാറ്റസ്', live='ട്രെയിൻ എവിടെ', fr='എവിടെ നിന്ന്', to='എവിടേക്ക്', date='യാത്രാ തീയതി',
+ 'ml': dict(app='ദയവായി ആപ്പ് ഡൗൺലോഡ് ചെയ്ത് ആപ്പിൽ പരിശോധിക്കുക.', tab='ട്രെയിൻ തിരയുക', pnr='PNR സ്റ്റാറ്റസ്', live='ട്രെയിൻ എവിടെ', fr='എവിടെ നിന്ന്', to='എവിടേക്ക്', date='യാത്രാ തീയതി',
             quota='ക്വോട്ട', q=['ജനറൽ', 'തത്കാൽ', 'പ്രീമിയം തത്കാൽ', 'സ്ത്രീകൾ', 'മുതിർന്ന പൗരന്മാർ'], btn='ട്രെയിൻ തിരയുക',
             swap='സ്റ്റേഷനുകൾ മാറ്റുക', err='പട്ടികയിൽ നിന്ന് രണ്ട് സ്റ്റേഷനും തീയതിയും തിരഞ്ഞെടുക്കുക.', same='രണ്ട് വ്യത്യസ്ത സ്റ്റേഷനുകൾ തിരഞ്ഞെടുക്കുക.'),
- 'pa': dict(tab='ਟ੍ਰੇਨ ਲੱਭੋ', pnr='PNR ਸਟੇਟਸ', live='ਟ੍ਰੇਨ ਕਿੱਥੇ ਹੈ', fr='ਕਿੱਥੋਂ', to='ਕਿੱਥੇ', date='ਸਫ਼ਰ ਦੀ ਤਾਰੀਖ਼',
+ 'pa': dict(app='ਕਿਰਪਾ ਕਰਕੇ ਐਪ ਡਾਊਨਲੋਡ ਕਰੋ ਅਤੇ ਐਪ ਵਿੱਚ ਚੈੱਕ ਕਰੋ।', tab='ਟ੍ਰੇਨ ਲੱਭੋ', pnr='PNR ਸਟੇਟਸ', live='ਟ੍ਰੇਨ ਕਿੱਥੇ ਹੈ', fr='ਕਿੱਥੋਂ', to='ਕਿੱਥੇ', date='ਸਫ਼ਰ ਦੀ ਤਾਰੀਖ਼',
             quota='ਕੋਟਾ', q=['ਜਨਰਲ', 'ਤਤਕਾਲ', 'ਪ੍ਰੀਮੀਅਮ ਤਤਕਾਲ', 'ਔਰਤਾਂ', 'ਸੀਨੀਅਰ ਸਿਟੀਜ਼ਨ'], btn='ਟ੍ਰੇਨ ਲੱਭੋ',
             swap='ਸਟੇਸ਼ਨ ਬਦਲੋ', err='ਲਿਸਟ ਵਿੱਚੋਂ ਦੋਵੇਂ ਸਟੇਸ਼ਨ ਅਤੇ ਤਾਰੀਖ਼ ਚੁਣੋ।', same='ਦੋ ਵੱਖਰੇ ਸਟੇਸ਼ਨ ਚੁਣੋ।'),
 }
@@ -74,7 +74,8 @@ CSS = ('<style>'
  '.ftb-dt::after{content:"";position:absolute;right:18px;width:20px;height:20px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%231B2A3A%27 stroke-width=%272%27%3E%3Crect x=%273%27 y=%275%27 width=%2718%27 height=%2716%27 rx=%272%27/%3E%3Cpath d=%27M3 10h18M8 3v4M16 3v4%27/%3E%3C/svg%3E") center/contain no-repeat}'
  
  '.ftb-go{flex:.85;min-height:62px;border:0;background:#138808;color:#fff;font:600 17px Inter,system-ui,sans-serif;text-transform:uppercase;cursor:pointer;padding:0 18px}html[lang=en] .ftb-go{letter-spacing:.12em}'
- '.ftb-go:hover{background:#0F6E06}'
+ '.ftb-go:hover{background:#0F6E06}.ftb-go.used{opacity:.4;filter:grayscale(.7);cursor:not-allowed;pointer-events:none}'
+ '.ftb-err.ok{color:#fff;background:#00A651;padding:9px 14px;font-weight:600}'
  '.ftb-r2{display:flex;gap:16px;align-items:center;margin-top:22px;flex-wrap:wrap}'
  '.ftb-q{display:flex;align-items:center;gap:10px;background:#fff;padding:0 14px;height:48px}'
  '.ftb-q label{font-size:17px;color:#3A4048}'
@@ -100,6 +101,7 @@ function code(v){v=(v||'').trim();var m=v.match(/\(([A-Za-z]{2,5})\)\s*$/);if(m)
 var l=v.toLowerCase();if(st)for(var i=0;i<st.length;i++)if(st[i][1].toLowerCase()===l)return st[i][0];return ''}
 var sp=dw.querySelector('span');function dd(){var v=d.value,m=v.match(/^(\d{4})-(\d{2})-(\d{2})$/);dw.classList.toggle('empty',!m);sp.textContent=m?m[3]+'/'+m[2]+'/'+m[1]:sp.dataset.ph}
 d.addEventListener('click',function(){try{d.showPicker&&d.showPicker()}catch(x){}});d.addEventListener('input',dd);d.addEventListener('change',dd);dd();
+try{var u=+localStorage.getItem('cbSearchAt');if(u&&Date.now()-u<864e5){var g=b.querySelector('.ftb-go');g.disabled=true;g.classList.add('used');e.textContent=f.dataset.app;e.classList.add('ok')}}catch(x){}
 var t=new Date(),p=function(n){return(n<10?'0':'')+n};d.min=t.getFullYear()+'-'+p(t.getMonth()+1)+'-'+p(t.getDate());
 b.querySelector('.ftb-sw').addEventListener('click',function(){var x=a.value;a.value=c.value;c.value=x});
 f.addEventListener('submit',function(ev){ev.preventDefault();var x=code(a.value),y=code(c.value);
@@ -138,7 +140,7 @@ def band(lang, rel):
     a = lambda t: t.replace('"', '&quot;')
     return ('<!--findtrains-->%s<section class="ftb" aria-label="%s"><div class="ftb-tabs"><div>'
             '<a class="on" href="%s#check">%s</a><a href="%s">%s</a><a href="%s">%s</a></div></div>'
-            '<div class="ftb-p"><form class="ftb-in" novalidate data-home="%s" data-err="%s" data-same="%s">'
+            '<div class="ftb-p"><form class="ftb-in" novalidate data-home="%s" data-err="%s" data-same="%s" data-app="%s">'
             '<div class="ftb-row"><div class="ftb-od">'
             '<input name="from" list="ftbSt" autocomplete="off" placeholder="%s" aria-label="%s">'
             '<button type="button" class="ftb-sw" aria-label="%s" title="%s">%s</button>'
@@ -147,7 +149,7 @@ def band(lang, rel):
             '<button class="ftb-go" type="submit">%s</button></div>'
             '<div class="ftb-r2"><div class="ftb-q"><label for="ftbQ">%s</label><select id="ftbQ" name="quota">%s</select></div>'
             '<p class="ftb-err" role="alert"></p></div><datalist id="ftbSt"></datalist></form></div></section>%s<!--/findtrains-->') % (
-        CSS, a(s['tab']), home, s['tab'], pnr, s['pnr'], live, s['live'], home, a(s['err']), a(s['same']),
+        CSS, a(s['tab']), home, s['tab'], pnr, s['pnr'], live, s['live'], home, a(s['err']), a(s['same']), a(s['app']),
         a(s['fr']), a(s['fr']), a(s['swap']), a(s['swap']), SWAP_SVG, a(s['to']), a(s['to']),
         a(s['date']), s['date'], a(s['date']), s['btn'], s['quota'], opts, JS)
 
