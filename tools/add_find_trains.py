@@ -114,6 +114,15 @@ var tb=document.getElementById('ck-t-seats');if(tb)tb.click();var s=document.get
 setTimeout(function(){if(F.requestSubmit)F.requestSubmit();else F.querySelector('[type=submit]').click()},300)}
 if(document.readyState==='complete')go();else window.addEventListener('load',go)}catch(e){}})();</script><!--/findtrains-home-->"""
 
+
+# Indian date style (DD/MM/YYYY) for the checkers' own date box (#ckDate on the home, PNR
+# and Train kahan hai pages): the browser box stays on top, invisible, and opens the calendar.
+INDATE = r"""<!--indate--><style>.ckd-in{position:absolute!important;inset:0;opacity:0;cursor:pointer;width:100%!important;height:100%}.ckd-show{display:block;font:600 18px var(--font-head,Poppins,sans-serif);color:var(--ink,#0B1030);padding:2px 0;min-height:1.5em}.ckd-show.e{color:#A4AAC4;font-weight:500}</style><script>(function(){var d=document.getElementById('ckDate');if(!d||d.dataset.ind)return;d.dataset.ind=1;var f=d.parentNode;f.style.position='relative';var s=document.createElement('span');s.className='ckd-show';s.setAttribute('aria-hidden','true');f.insertBefore(s,d.nextSibling);d.classList.add('ckd-in');
+var P=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value');function up(){var m=(P.get.call(d)||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);s.textContent=m?m[3]+'/'+m[2]+'/'+m[1]:'DD/MM/YYYY';s.classList.toggle('e',!m)}
+try{Object.defineProperty(d,'value',{configurable:true,get:function(){return P.get.call(d)},set:function(v){P.set.call(d,v);up()}})}catch(e){}
+d.addEventListener('input',up);d.addEventListener('change',up);d.addEventListener('click',function(){try{d.showPicker&&d.showPicker()}catch(e){}});up()})();</script><!--/indate-->"""
+OLD_INDATE = re.compile(r'<!--indate-->.*?<!--/indate-->', re.S)
+
 OLD = re.compile(r'<!--findtrains-->.*?<!--/findtrains-->', re.S)
 OLD_HOME = re.compile(r'<!--findtrains-home-->.*?<!--/findtrains-home-->', re.S)
 OLD_HIDE = re.compile(r'<style id="ad-unfilled-css">.*?</style>', re.S)
@@ -150,6 +159,9 @@ def is_home(rel):
 def process(path, rel):
     s = open(path, encoding='utf-8').read()
     n = OLD_HIDE.sub('', OLD_HOME.sub('', OLD.sub('', s)))
+    n = OLD_INDATE.sub('', n)
+    if 'id="ckDate"' in n and '</body>' in n:
+        n = n.replace('</body>', INDATE + '</body>', 1)
     if '</head>' in n:
         n = n.replace('</head>', HIDE_UNFILLED + '</head>', 1)
     lm = re.search(r'<html[^>]*\blang="([a-z]+)', n)
