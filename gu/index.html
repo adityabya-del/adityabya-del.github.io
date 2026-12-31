@@ -1509,7 +1509,7 @@ body.ck-noscroll{overflow:hidden}
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, body: j }; }); });
   }
   function limitText(r) {
-    if (r.status === 429) return 'તમે વેબસાઇટ પર આજના ચેક વાપરી લીધા છે. ઍપમાં આવી રોજની મર્યાદા નથી. નીચેથી ઍપ મેળવો.';
+    if (r.status === 429) return 'કૃપા કરીને ઍપ ડાઉનલોડ કરો અને ઍપમાં ચેક કરો.';
     return null;
   }
 
@@ -1528,7 +1528,7 @@ body.ck-noscroll{overflow:hidden}
   function markSeats() { try { localStorage.setItem('cbSearchAt', String(Date.now())); } catch (e) {} }
   function run(kind, quota, out, payload, render) {
     // 31 Dec 2026 (owner): one train search per visitor; after it, more searches and seat taps go to the app.
-    if ((kind === 'between' || kind === 'klass') && seatsUsed()) { msg(out, limitText({ status: 429 }), true); appNote(out); return Promise.resolve(); }
+    if ((kind === 'between' || kind === 'klass') && seatsUsed()) { msg(out, limitText({ status: 429 })); appNote(out); return Promise.resolve(); }
     var need = state.credit !== kind && needsAd(kind, quota);
     var pre = need ? askAd().then(function (ok) { if (ok) state.credit = kind; return ok; }) : Promise.resolve(true);
     return pre.then(function (ok) {

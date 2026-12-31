@@ -902,7 +902,7 @@ location.href=f.dataset.home+'?from='+x+'&to='+y+'&date='+d.value+'&quota='+f.el
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, body: j }; }); });
   }
   function limitText(r) {
-    if (r.status === 429) return 'आपने वेबसाइट पर आज के चेक पूरे कर लिए हैं। ऐप में ऐसी कोई रोज़ की सीमा नहीं है। नीचे से ऐप लीजिए।';
+    if (r.status === 429) return 'कृपया ऐप डाउनलोड करें और ऐप में चेक करें।';
     return null;
   }
 

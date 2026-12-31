@@ -902,7 +902,7 @@ location.href=f.dataset.home+'?from='+x+'&to='+y+'&date='+d.value+'&quota='+f.el
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, body: j }; }); });
   }
   function limitText(r) {
-    if (r.status === 429) return 'તમે વેબસાઇટ પર આજના ચેક વાપરી લીધા છે. ઍપમાં આવી રોજની મર્યાદા નથી. નીચેથી ઍપ મેળવો.';
+    if (r.status === 429) return 'કૃપા કરીને ઍપ ડાઉનલોડ કરો અને ઍપમાં ચેક કરો.';
     return null;
   }
 

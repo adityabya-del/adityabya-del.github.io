@@ -902,7 +902,7 @@ location.href=f.dataset.home+'?from='+x+'&to='+y+'&date='+d.value+'&quota='+f.el
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, body: j }; }); });
   }
   function limitText(r) {
-    if (r.status === 429) return 'വെബ്സൈറ്റിലെ ഇന്നത്തെ പരിശോധനകൾ നിങ്ങൾ ഉപയോഗിച്ചു കഴിഞ്ഞു. ആപ്പിൽ ഇത്തരം ദിവസ പരിധിയില്ല. താഴെ നിന്ന് ആപ്പ് നേടുക.';
+    if (r.status === 429) return 'ദയവായി ആപ്പ് ഡൗൺലോഡ് ചെയ്ത് ആപ്പിൽ പരിശോധിക്കുക.';
     return null;
   }
 

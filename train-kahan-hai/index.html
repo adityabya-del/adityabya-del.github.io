@@ -902,7 +902,7 @@ location.href=f.dataset.home+'?from='+x+'&to='+y+'&date='+d.value+'&quota='+f.el
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, body: j }; }); });
   }
   function limitText(r) {
-    if (r.status === 429) return 'You have used today\'s checks on the website. The app has no daily limit like this. Get it below.';
+    if (r.status === 429) return 'Please download the app and check in the app.';
     return null;
   }
 
