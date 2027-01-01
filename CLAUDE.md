@@ -218,3 +218,7 @@ On the owner's instruction the 9 home pages have a "Rules" tab (class ruleslink,
 ## New Year pop-up, 1-3 January 2027
 
 On the owner's instruction `tools/add_newyear_popup.py` puts a centred New Year card (`<!--nypop-->`, image /shots/newyear-2027-720.webp / -420.webp, Indian-Western fusion, made in vidIQ and approved by the owner; greeting text in the page's language) on every page, once per visit. Its script shows it only from 1 Jan 2027 00:00 to 3 Jan 2027 23:59 India time, and hides the how-to video pop-up while it is open. After 3 Jan it no longer appears by itself; to remove the code run `python3 tools/add_newyear_popup.py --remove --write`.
+
+## One check per tab, then "use the app" (1 Jan 2027)
+
+On the owner's instruction the checkers on the home pages (all 9 languages), /train-kahan-hai/ (all languages), /pnr-status/ and /hi/pnr-status/ allow ONE check per tab per visitor per 24 h (localStorage cbSearchAt for Seats, cbPnrAt for PNR, cbLiveAt for Track a train; `var LOCK` in each page's script). After a successful check that tab's button is washed out and a green line shows under it: "Check seat availability in the app." / "Check your PNR status in the app." / "Track your train live in the app." (translations in tools/i18n/<lang>/js_<lang>.json; Hindi written directly in hi/pnr-status, which is hand-made), plus the app store badges. Edited by hand in index.html, pnr-status/index.html, train-kahan-hai/index.html and hi/pnr-status/index.html; the /xx/ pages come from build_lang.py.
