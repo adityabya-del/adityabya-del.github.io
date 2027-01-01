@@ -24,7 +24,7 @@ T = {
  'pa': ['ਨਵੇਂ ਸਾਲ 2027 ਦੀਆਂ ਲੱਖ-ਲੱਖ ਵਧਾਈਆਂ!', 'ਨਵਾਂ ਸਾਲ ਤੁਹਾਡੇ ਲਈ ਖ਼ੁਸ਼ੀਆਂ ਤੇ ਖ਼ੁਸ਼ਹਾਲੀ ਲੈ ਕੇ ਆਵੇ, ਅਤੇ ਹਰ ਸਫ਼ਰ ਆਰਾਮਦਾਇਕ ਹੋਵੇ।', 'ਟੀਮ ClearBerth'],
 }
 BLOCK = ('<!--nypop--><div id="nypop" hidden role="dialog" aria-modal="true" aria-labelledby="nypopT" '
- 'style="position:fixed;inset:0;z-index:2147483600;background:rgba(5,8,30,.72);display:flex;align-items:center;justify-content:center;padding:16px">'
+ 'style="position:fixed;inset:0;z-index:2147483600;background:rgba(5,8,30,.72);display:none;align-items:center;justify-content:center;padding:16px">'
  '<div style="position:relative;width:min(400px,100%);max-height:calc(100vh - 32px);overflow:auto;background:#0B1030;border-radius:22px;'
  'box-shadow:0 24px 60px -12px rgba(0,0,0,.6);border:2px solid #F6C744;font-family:Inter,system-ui,sans-serif;color:#fff;text-align:center">'
  '<button id="nypopX" aria-label="Close" style="position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;border-radius:18px;'
@@ -40,7 +40,7 @@ BLOCK = ('<!--nypop--><div id="nypop" hidden role="dialog" aria-modal="true" ari
  'var d=document.getElementById("nypop");if(!d)return;document.getElementById("nypopT").textContent=m[0];'
  'document.getElementById("nypopS").textContent=m[1];document.getElementById("nypopB").textContent="\\u2014 "+m[2];'
  'var st=document.createElement("style");st.textContent="#vidpop{display:none!important}";document.head.appendChild(st);'
- 'd.hidden=false;function c(){d.hidden=true;d.style.display="none";try{sessionStorage.setItem("cbNY27","1")}catch(e){}st.remove();}'
+ 'd.hidden=false;d.style.display="flex";function c(){d.hidden=true;d.style.display="none";try{sessionStorage.setItem("cbNY27","1")}catch(e){}st.remove();}'
  'document.getElementById("nypopX").onclick=c;d.addEventListener("click",function(e){if(e.target===d)c()});'
  'document.addEventListener("keydown",function(e){if(e.key==="Escape")c()});})();</script><!--/nypop-->').replace("__M__", json.dumps(T, ensure_ascii=False))
 
