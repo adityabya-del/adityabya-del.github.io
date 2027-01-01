@@ -63,7 +63,7 @@ CSS = ('<style>'
  '.ftb-tabs a:hover{background:#18395A}.ftb-tabs a.on{background:#3E7CA8}'
  '.ftb-p{background:#EEF0F2;padding:34px 0 30px}'
  '.ftb-row{display:flex;gap:18px;align-items:stretch}.ftb-row>*{min-width:0}.ftb-dt input{min-width:0}'
- '.ftb-od{flex:2.3;display:flex;align-items:center;background:#fff;min-height:62px}'
+ '.ftb-od{flex:2.3;display:flex;align-items:center;background:#fff;min-height:62px;position:relative}'
  '.ftb-od input{flex:1;min-width:0;border:0;outline:0;background:none;padding:0 18px;height:62px;font:400 20px Inter,system-ui,sans-serif;color:#1B1B1B}'
  '.ftb input::placeholder{color:#8A8F96;opacity:1}'
  '.ftb-sw{flex:none;width:48px;height:48px;border:0;background:none;cursor:pointer;color:#1B2A3A;display:flex;align-items:center;justify-content:center}'
@@ -87,6 +87,8 @@ CSS = ('<style>'
  '.ftb-od input{flex:none;height:54px;font-size:18px;padding-right:60px}.ftb-od input+input{border-top:1px solid #E1E4E8}'
  '.ftb-sw{position:absolute;right:6px;top:30px;background:#fff;border-radius:50%;transform:rotate(90deg)}'
  '.ftb-dt,.ftb-dt input,.ftb-go{min-height:54px;height:54px}.ftb-dt span{font-size:18px}.ftb-r2{margin-top:14px}}'
+ '.ftb-sug{position:absolute;z-index:60;background:#fff;border:1px solid #C9CFE0;border-radius:8px;box-shadow:0 10px 24px rgba(0,0,0,.18);max-height:320px;overflow:auto}.ftb-sug[hidden]{display:none}'
+ '.ftb-sug button{display:block;width:100%;text-align:left;padding:12px 14px;border:0;border-bottom:1px solid #EEF0F6;background:none;font:500 15px Inter,system-ui,sans-serif;color:#0B1030;cursor:pointer}.ftb-sug button:hover{background:#EEF2FF}'
  '</style>')
 
 SWAP_SVG = ('<svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.4" '
@@ -94,9 +96,16 @@ SWAP_SVG = ('<svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke=
             '<path d="M28 23H6M12 17l-6 6 6 6"/></svg>')
 
 JS = r"""<script>(function(){var b=document.currentScript.previousElementSibling;if(!b||!b.classList.contains('ftb'))return;
-var f=b.querySelector('form'),a=f.elements.from,c=f.elements.to,d=f.elements.date,dw=d.parentNode,e=b.querySelector('.ftb-err'),dl=b.querySelector('datalist'),st=null;
-function load(){if(st)return;st=[];fetch('/search-index.json').then(function(r){return r.json()}).then(function(j){st=j.s||[];var h='';st.forEach(function(s){h+='<option value="'+s[1].replace(/"/g,'&quot;')+' ('+s[0]+')">'});dl.innerHTML=h}).catch(function(){})}
-a.addEventListener('focus',load);c.addEventListener('focus',load);
+var f=b.querySelector('form'),a=f.elements.from,c=f.elements.to,d=f.elements.date,dw=d.parentNode,e=b.querySelector('.ftb-err'),st=null;
+var od=b.querySelector('.ftb-od'),sg=document.createElement('div');sg.className='ftb-sug';sg.hidden=true;od.appendChild(sg);
+function show(inp){if(!st||!st.length){sg.hidden=true;return}var q=inp.value.trim().toLowerCase();if(q.length<2){sg.hidden=true;return}var out=[],i,x;
+for(i=0;i<st.length&&out.length<8;i++){x=st[i];if(x[0].toLowerCase()===q||x[1].toLowerCase().indexOf(q)===0)out.push(x)}
+for(i=0;i<st.length&&out.length<8;i++){x=st[i];if(out.indexOf(x)<0&&x[1].toLowerCase().indexOf(q)>0)out.push(x)}
+if(!out.length){sg.hidden=true;return}sg.innerHTML='';out.forEach(function(x){var o=document.createElement('button');o.type='button';o.textContent=x[1]+' ('+x[0]+')';
+o.addEventListener('mousedown',function(ev){ev.preventDefault()});o.addEventListener('click',function(){inp.value=x[1]+' ('+x[0]+')';sg.hidden=true});sg.appendChild(o)});
+var R=od.getBoundingClientRect(),r=inp.getBoundingClientRect();sg.style.left=(r.left-R.left)+'px';sg.style.top=(r.bottom-R.top)+'px';sg.style.width=r.width+'px';sg.hidden=false}
+function load(){if(st)return;st=[];fetch('/search-index.json').then(function(r){return r.json()}).then(function(j){st=j.s||[];var ae=document.activeElement;if(ae===a||ae===c)show(ae)}).catch(function(){})}
+[a,c].forEach(function(inp){inp.addEventListener('focus',function(){load();show(inp)});inp.addEventListener('input',function(){show(inp)});inp.addEventListener('blur',function(){setTimeout(function(){sg.hidden=true},150)})});
 function code(v){v=(v||'').trim();var m=v.match(/\(([A-Za-z]{2,5})\)\s*$/);if(m)return m[1].toUpperCase();if(/^[A-Za-z]{2,5}$/.test(v)){var u=v.toUpperCase();if(!st||!st.length||st.some(function(s){return s[0]===u}))return u}
 var l=v.toLowerCase();if(st)for(var i=0;i<st.length;i++)if(st[i][1].toLowerCase()===l)return st[i][0];return ''}
 var sp=dw.querySelector('span');function dd(){var v=d.value,m=v.match(/^(\d{4})-(\d{2})-(\d{2})$/);dw.classList.toggle('empty',!m);sp.textContent=m?m[3]+'/'+m[2]+'/'+m[1]:sp.dataset.ph}
@@ -142,13 +151,13 @@ def band(lang, rel):
             '<a class="on" href="%s#check">%s</a><a href="%s">%s</a><a href="%s">%s</a></div></div>'
             '<div class="ftb-p"><form class="ftb-in" novalidate data-home="%s" data-err="%s" data-same="%s" data-app="%s">'
             '<div class="ftb-row"><div class="ftb-od">'
-            '<input name="from" list="ftbSt" autocomplete="off" placeholder="%s" aria-label="%s">'
+            '<input name="from" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="%s" aria-label="%s">'
             '<button type="button" class="ftb-sw" aria-label="%s" title="%s">%s</button>'
-            '<input name="to" list="ftbSt" autocomplete="off" placeholder="%s" aria-label="%s"></div>'
+            '<input name="to" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="%s" aria-label="%s"></div>'
             '<label class="ftb-dt empty"><span data-ph="%s">%s</span><input name="date" type="date" aria-label="%s"></label>'
             '<button class="ftb-go" type="submit">%s</button></div>'
             '<div class="ftb-r2"><div class="ftb-q"><label for="ftbQ">%s</label><select id="ftbQ" name="quota">%s</select></div>'
-            '<p class="ftb-err" role="alert"></p></div><datalist id="ftbSt"></datalist></form></div></section>%s<!--/findtrains-->') % (
+            '<p class="ftb-err" role="alert"></p></div></form></div></section>%s<!--/findtrains-->') % (
         CSS, a(s['tab']), home, s['tab'], pnr, s['pnr'], live, s['live'], home, a(s['err']), a(s['same']), a(s['app']),
         a(s['fr']), a(s['fr']), a(s['swap']), a(s['swap']), SWAP_SVG, a(s['to']), a(s['to']),
         a(s['date']), s['date'], a(s['date']), s['btn'], s['quota'], opts, JS)
