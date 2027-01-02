@@ -242,3 +242,9 @@ On the owner's instruction ("the first thing people see is this statement") `too
 ## ₹29 pop-up from the statement (2 Jan 2027)
 
 On the owner's instruction, tapping the statement (the h1 on the 9 home pages, the navy strip on every other page) opens a colour pop-up (`<!--cbpop-->`, added by tools/add_pitch_line.py before </body>): "PNR in waitlist or RAC?" with a copy of the app's coral "Get PNR Status Alerts (₹29)" button, and "How far is your train? How late is it?" with the blue "Get Live Journey Alerts (₹29)" button, plus store badges. The buttons open the App Store on iPhone/iPad/Mac, Google Play otherwise. Live alert text says every 15 minutes, and every 5 minutes in the last hour (matches check-alerts). Same texts as the app's pop-up (pitchPop* in app/(tabs)/index.tsx); 9 languages in POP/BTN in the tool. Safe to run twice.
+
+## Ads only at the bottom (2 Jan 2027)
+
+Owner: "ads block important stuff... keep the top part clean, ads come only in the bottom". Auto ads (which Google places anywhere, including the top) were switched OFF for clearberth.app in AdSense. Instead `tools/add_bottom_ads.py` puts one manual display unit (slot 9718735893, label "Advertisement" in the page's language, marker `<!--cbadbottom-->`) just above <footer> on every page that has no ad boxes of its own; the 9 home pages keep their 3 boxes (slots a/b/c), which are below the checker and hero. Do NOT switch Auto ads back on and do not move or hide Auto-placed ads with code (against AdSense rules). After any rebuild run:
+   `python3 tools/add_bottom_ads.py --write`
+Safe to run twice. The "AdSense Auto ads on every page (17 Dec 2026)" note above is superseded: the AdSense script stays on every page (needed by these units), but Auto ads are off.
