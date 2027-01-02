@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""The owner's one-line statement as the very first thing on every page (2 Jan 2027):
+"""The owner's one-line statement as the very first thing on every page (2 Jan 2027).
+On the 9 home pages it is the main headline (h1) instead, so no strip there.
 "Peace of mind for ₹29 a journey: the alerts come to you. Everything else is free."
 A navy strip right after <body>, in the page's language (marker <!--cbpitch-->...<!--/cbpitch-->).
 Must run AFTER build_lang.py. Safe to run twice (replaces its own block).
@@ -37,6 +38,12 @@ def main():
             s = open(p, encoding='utf-8').read()
             new = OLD.sub('', s)
             m = re.search(r'<body[^>]*>', new)
+            rel = os.path.relpath(p, ROOT).replace(os.sep, '/')
+            if rel == 'index.html' or rel in {l + '/index.html' for l in T}:
+                if new != s and write:
+                    open(p, 'w', encoding='utf-8').write(new)
+                n += new != s
+                continue
             if not m:
                 continue
             lm = re.search(r'<html[^>]*\blang="([a-z]+)', new)
