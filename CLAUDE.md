@@ -226,7 +226,7 @@ On the owner's instruction the checkers on the home pages (all 9 languages), /tr
 ## Checker at the top of the home pages (2 Jan 2027)
 
 On the owner's instruction ("bring our core offering instantly in view so there is no need to scroll") the PNR / Track a train / Seats checker (`<section class="check check-top" id="check">`) was moved in /index.html to right after the `nav-shell` div, before the hero (badge and arrow hint hidden, smaller heading; `.check-top+.hero` cancels the hero's -76px margin so the hero does not cover the checker). Keep it OUTSIDE `.nav-shell` (that div is sticky with pointer-events:none: inside it the checker cannot be tapped). The /xx/ home pages come from build_lang.py.
-On 2 Jan 2027 (owner: "no ads in the top pane whatsoever") the AdSense script on every page got `data-overlays="bottom"` (Google's documented way to stop top anchor ads; anchor ads then show only at the bottom). add_adsense_auto.py writes it too. In-page Auto ads near the top can only be stopped with AdSense > Ads > (site) Edit > Excluded areas.
+On 2 Jan 2027 (owner: "no ads in the top pane whatsoever"; an ad covered results) Anchor ads and Vignette ads were switched OFF in AdSense (Ads > clearberth.app edit > Overlay formats; only Side rail left). Do NOT add `data-overlays="bottom"` to the AdSense script: per Google it turns anchor ads back on even when they are off in settings (it was added and removed the same day). In-page Auto ads near the top can only be stopped with AdSense > Ads > (site) Edit > Excluded areas.
 
 ## One green search box everywhere (2 Jan 2027)
 
