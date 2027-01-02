@@ -222,3 +222,7 @@ On the owner's instruction `tools/add_newyear_popup.py` puts a centred New Year 
 ## One check per tab, then "use the app" (1 Jan 2027)
 
 On the owner's instruction the checkers on the home pages (all 9 languages), /train-kahan-hai/ (all languages), /pnr-status/ and /hi/pnr-status/ allow ONE check per tab per visitor per 24 h (localStorage cbSearchAt for Seats, cbPnrAt for PNR, cbLiveAt for Track a train; `var LOCK` in each page's script). After a successful check that tab's button is washed out and a green line shows under it: "Check seat availability in the app." / "Check your PNR status in the app." / "Track your train live in the app." (translations in tools/i18n/<lang>/js_<lang>.json; Hindi written directly in hi/pnr-status, which is hand-made), plus the app store badges. Edited by hand in index.html, pnr-status/index.html, train-kahan-hai/index.html and hi/pnr-status/index.html; the /xx/ pages come from build_lang.py.
+
+## Checker at the top of the home pages (2 Jan 2027)
+
+On the owner's instruction ("bring our core offering instantly in view so there is no need to scroll") the PNR / Track a train / Seats checker (`<section class="check check-top" id="check">`) was moved in /index.html to right after the `nav-shell` div, before the hero (badge and arrow hint hidden, smaller heading; `.check-top+.hero` cancels the hero's -76px margin so the hero does not cover the checker). Keep it OUTSIDE `.nav-shell` (that div is sticky with pointer-events:none: inside it the checker cannot be tapped). The /xx/ home pages come from build_lang.py.

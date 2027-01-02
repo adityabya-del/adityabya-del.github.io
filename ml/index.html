@@ -368,7 +368,7 @@ footer a:hover{color:#fff}
 
 /* ---- live checks ---- */
 .check{padding:56px 0 24px;scroll-margin-top:90px}
-.check-head{max-width:720px;margin:0 auto 26px;text-align:center}
+.check-head{max-width:720px;margin:0 auto 26px;text-align:center}.check-top{padding:14px 0 18px;position:relative;z-index:3}.check-top+.hero{margin-top:0;padding-top:44px}.check-top .check-badge,.check-top .check-hint{display:none}.check-top .check-head{margin:0 auto 12px}.check-top .check-head h2{font-size:clamp(22px,3vw,30px);margin-bottom:6px}.check-top .check-head p{font-size:14px;line-height:1.45}
 .check-head h2{font-family:var(--font-head);color:var(--ink);font-size:clamp(28px,4vw,42px);line-height:1.15;margin-bottom:12px}
 .check-card{max-width:880px;margin:0 auto;background:#fff;border:1.5px solid var(--line);border-radius:var(--radius);box-shadow:0 24px 60px -30px rgba(11,16,48,.28);overflow:hidden}
 .check-tabs{display:flex;gap:6px;padding:10px;background:var(--mist);border-bottom:1.5px solid var(--line)}
@@ -568,7 +568,78 @@ body.ck-noscroll{overflow:hidden}
     </ul>
     <!--vidlink--><a class="ruleslink" href="/railway-rules/">നിയമങ്ങൾ</a><style>.vidlink{display:inline-flex;align-items:center;justify-content:center;gap:6px;margin-left:auto;margin-right:8px;padding:8px 13px;border-radius:999px;border:1.5px solid #3B4CF5;color:#2339C9;background:#fff;font-weight:600;font-size:14px;line-height:1.2;white-space:nowrap;text-decoration:none;flex:none}.vidlink:hover{background:#E9EDFF}nav.nav .logo{flex:none}@media(min-width:861px){nav.nav{gap:14px}nav.nav ul{gap:14px}nav.nav>.btn{white-space:nowrap}}@media(min-width:561px) and (max-width:1060px){nav.nav ul{gap:12px;font-size:14px}html[lang=ml] nav.nav ul{gap:10px;font-size:13px}nav.nav .vidlink{width:36px;height:36px;padding:0;background:#CF3A18;border-color:#CF3A18;color:#fff}nav.nav .vidlink .vlt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}@media(min-width:561px){html:not([lang=en]) nav.nav .vidlink{width:36px;height:36px;padding:0;background:#CF3A18;border-color:#CF3A18;color:#fff}html:not([lang=en]) nav.nav .vidlink .vlt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}@media(max-width:560px){.vidlink{width:36px;height:36px;padding:0;background:#CF3A18;border-color:#CF3A18;color:#fff;margin-right:8px}.vidlink .vlt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}nav.nav{gap:8px;padding-left:16px}nav.nav .logo,.top .logo{font-size:17px;gap:8px}nav.nav>.btn,.top>.btn.sm{padding:10px 14px;font-size:14px;white-space:nowrap}}</style><style>.ruleslink{display:inline-flex;align-items:center;justify-content:center;height:36px;padding:0 14px;border:1.5px solid #1B2A4A;border-radius:999px;color:#1B2A4A;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap;margin-left:auto;margin-right:8px;flex:none}.ruleslink:hover{background:#E9EDFF}.ruleslink~.vidlink{margin-left:0}@media(max-width:560px){nav.nav{gap:6px;padding-left:12px;padding-right:10px}nav.nav .ruleslink{height:34px;padding:0 10px;font-size:13px;margin-right:0}nav.nav .vidlink{width:34px;height:34px;margin-right:0}nav.nav .logo{margin:0;font-size:16px;gap:6px}nav.nav>.btn{padding:9px 11px;font-size:13px}}@media(max-width:378px){html[lang=en] nav.nav .logo{font-size:0;gap:0}}@media(max-width:319px){html[lang=hi] nav.nav .logo{font-size:0;gap:0}}@media(max-width:329px){html[lang=mr] nav.nav .logo{font-size:0;gap:0}}@media(max-width:336px){html[lang=bn] nav.nav .logo{font-size:0;gap:0}}@media(max-width:407px){html[lang=te] nav.nav .logo{font-size:0;gap:0}}@media(max-width:363px){html[lang=gu] nav.nav .logo{font-size:0;gap:0}}@media(max-width:387px){html[lang=kn] nav.nav .logo{font-size:0;gap:0}}@media(max-width:413px){html[lang=ml] nav.nav .logo{font-size:0;gap:0}}@media(max-width:343px){html[lang=pa] nav.nav .logo{font-size:0;gap:0}}@media(min-width:561px){nav.nav ul li{white-space:nowrap}}@media(min-width:561px) and (max-width:1060px){nav.nav .ruleslink{padding:0 10px;font-size:13px}}@media(min-width:561px) and (max-width:960px){html[lang=ml] nav.nav ul{gap:6px;font-size:12px}}@media(min-width:861px) and (max-width:880px){html[lang=ml] nav.nav .ruleslink{padding:0 8px;font-size:12px}html[lang=ml] nav.nav{gap:4px}}@media(min-width:1061px){html[lang=ml] nav.nav ul{gap:10px;font-size:13px}html[lang=ml] nav.nav .ruleslink{padding:0 10px;font-size:13px}}</style><a class="vidlink" href="/how-to-videos/" title="വീഡിയോ"><span aria-hidden="true">&#9654;</span><span class="vlt">വീഡിയോ</span></a><!--/vidlink--><a class="btn btn-primary" href="#get-app">ആപ്പ് നേടുക</a>
   </nav>
+
+
 </div>
+
+<!-- live checks (PNR / live status / seats) -->
+<section class="check check-top" id="check" aria-labelledby="check-h">
+  <div class="wrap">
+    <div class="check-head">
+      <span class="check-badge"><i></i>ലൈവ് · ഇപ്പോൾ പരീക്ഷിക്കുക</span>
+      <h2 id="check-h">ഇപ്പോൾത്തന്നെ പരിശോധിക്കുക.</h2>
+      <p>PNR സ്റ്റാറ്റസ്, നിങ്ങളുടെ ട്രെയിൻ എവിടെ, ഏത് ട്രെയിനിലെയും സീറ്റുകൾ. സൗജന്യം. ആദ്യം ഒരു ചെറിയ പരസ്യം വരും. ആപ്പിൽ കാണാൻ കൂടുതൽ എളുപ്പമാണ്.</p>
+    </div>
+    <p class="check-hint"><b aria-hidden="true">&#8595;</b> താഴെ നിങ്ങളുടെ PNR അല്ലെങ്കിൽ ട്രെയിൻ നമ്പർ ടൈപ്പ് ചെയ്ത് ലൈവ് ഉത്തരം നേടുക <b aria-hidden="true">&#8595;</b></p>
+    <div class="check-card">
+      <div class="check-tabs" role="tablist" aria-label="എന്ത് പരിശോധിക്കണം">
+        <button role="tab" id="ck-t-pnr" aria-selected="true" aria-controls="ck-pnr" data-tab="pnr">PNR സ്റ്റാറ്റസ്</button>
+        <button role="tab" id="ck-t-live" aria-selected="false" aria-controls="ck-live" data-tab="live" tabindex="-1">ട്രെയിൻ ട്രാക്ക് ചെയ്യുക</button>
+        <button role="tab" id="ck-t-seats" aria-selected="false" aria-controls="ck-seats" data-tab="seats" tabindex="-1">സീറ്റുകൾ</button>
+      </div>
+
+      <div class="check-panel" id="ck-pnr" role="tabpanel" aria-labelledby="ck-t-pnr">
+        <form class="ck-form" id="ckPnrForm" novalidate>
+          <div class="field"><label for="ckPnr">10 അക്ക PNR</label>
+            <input id="ckPnr" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="e.g. 1234567890"></div>
+          <button class="btn btn-coral" type="submit">PNR പരിശോധിക്കുക</button>
+        </form>
+        <div class="ck-out" id="ckPnrOut" aria-live="polite"></div>
+      </div>
+
+      <div class="check-panel" id="ck-live" role="tabpanel" aria-labelledby="ck-t-live" hidden>
+        <form class="ck-form" id="ckLiveForm" novalidate>
+          <div class="field"><label for="ckTrain">ട്രെയിൻ നമ്പർ അല്ലെങ്കിൽ പേര്</label>
+            <input id="ckTrain" inputmode="search" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" placeholder="ഉദാ. 12301 അല്ലെങ്കിൽ രാജധാനി">
+            <div class="ck-tsug" id="ckTrainSug" role="listbox" aria-label="യോജിക്കുന്ന ട്രെയിനുകൾ"></div></div>
+          <div class="field"><label for="ckStart">ട്രെയിൻ ആദ്യ സ്റ്റേഷനിൽ നിന്ന് പുറപ്പെട്ടത്</label>
+            <select id="ckStart"><option value="0">ഇന്ന്</option><option value="1">ഇന്നലെ</option><option value="2">2 ദിവസം മുമ്പ്</option></select></div>
+          <button class="btn btn-coral" type="submit">ട്രെയിൻ ട്രാക്ക് ചെയ്യുക</button>
+        </form>
+        <div class="ck-out" id="ckLiveOut" aria-live="polite"></div>
+      </div>
+
+      <div class="check-panel" id="ck-seats" role="tabpanel" aria-labelledby="ck-t-seats" hidden>
+        <form class="ck-form ck-form-seats" id="ckSeatsForm" novalidate>
+          <div class="field"><label for="ckFrom">എവിടെ നിന്ന് (സ്റ്റേഷൻ കോഡ്)</label>
+            <input id="ckFrom" list="ckStations" autocomplete="off" maxlength="5" placeholder="ഉദാ. NDLS" style="text-transform:uppercase"></div>
+          <div class="field"><label for="ckTo">എവിടേക്ക് (സ്റ്റേഷൻ കോഡ്)</label>
+            <input id="ckTo" list="ckStations" autocomplete="off" maxlength="5" placeholder="ഉദാ. HWH" style="text-transform:uppercase"></div>
+          <div class="field"><label for="ckDate">തീയതി</label>
+            <input id="ckDate" type="date"></div>
+          <div class="field"><label for="ckQuota">ക്വോട്ട</label>
+            <select id="ckQuota"><option value="GN">ജനറൽ</option><option value="TQ">തത്കാൽ</option><option value="PT">പ്രീമിയം തത്കാൽ</option><option value="LD">സ്ത്രീകൾ</option><option value="SS">മുതിർന്ന പൗരൻ</option></select></div>
+          <button class="btn btn-coral" type="submit">ട്രെയിനുകൾ കണ്ടെത്തുക</button>
+        </form>
+        <datalist id="ckStations">
+          <option value="NDLS">ന്യൂ ഡൽഹി</option><option value="DLI">ഓൾഡ് ഡൽഹി</option><option value="NZM">ഹസ്രത്ത് നിസാമുദ്ദീൻ</option>
+          <option value="CSMT">മുംബൈ CSMT</option><option value="BCT">മുംബൈ സെൻട്രൽ</option><option value="LTT">ലോകമാന്യ തിലക് ടെർമിനസ്</option><option value="BDTS">ബാന്ദ്ര ടെർമിനസ്</option>
+          <option value="HWH">ഹൗറ</option><option value="SDAH">സിയാൽദ</option><option value="KOAA">കൊൽക്കത്ത</option>
+          <option value="MAS">ചെന്നൈ സെൻട്രൽ</option><option value="SBC">KSR ബെംഗളൂരു</option><option value="YPR">യശ്വന്ത്പൂർ</option>
+          <option value="SC">സെക്കന്ദരാബാദ്</option><option value="HYB">ഹൈദരാബാദ് ഡെക്കാൻ</option><option value="PUNE">പൂനെ</option>
+          <option value="ADI">അഹമ്മദാബാദ്</option><option value="JP">ജയ്പൂർ</option><option value="LKO">ലഖ്‌നൗ</option><option value="CNB">കാൺപൂർ സെൻട്രൽ</option>
+          <option value="PNBE">പട്ന</option><option value="GKP">ഗോരഖ്പൂർ</option><option value="BSB">വാരാണസി</option><option value="NJP">ന്യൂ ജൽപായ്ഗുരി</option>
+          <option value="GHY">ഗുവാഹത്തി</option><option value="DBRG">ദിബ്രുഗഢ്</option><option value="BBS">ഭുവനേശ്വർ</option><option value="PURI">പുരി</option>
+          <option value="TVC">തിരുവനന്തപുരം</option><option value="ERS">എറണാകുളം</option><option value="CBE">കോയമ്പത്തൂർ</option>
+          <option value="BPL">ഭോപ്പാൽ</option><option value="NGP">നാഗ്പൂർ</option><option value="ASR">അമൃത്സർ</option><option value="CDG">ചണ്ഡീഗഢ്</option>
+          <option value="DDN">ഡെറാഡൂൺ</option><option value="JAT">ജമ്മു താവി</option><option value="RNC">റാഞ്ചി</option><option value="MAO">മഡ്ഗാവ്</option>
+        </datalist>
+        <div class="ck-out" id="ckSeatsOut" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 
 <header class="hero" id="top">
   <div class="wrap">
@@ -703,73 +774,7 @@ body.ck-noscroll{overflow:hidden}
 </section>
 
 <!-- dark tabbed section -->
-<!-- live checks (PNR / live status / seats) -->
-<section class="check" id="check" aria-labelledby="check-h">
-  <div class="wrap">
-    <div class="check-head">
-      <span class="check-badge"><i></i>ലൈവ് · ഇപ്പോൾ പരീക്ഷിക്കുക</span>
-      <h2 id="check-h">ഇപ്പോൾത്തന്നെ പരിശോധിക്കുക.</h2>
-      <p>PNR സ്റ്റാറ്റസ്, നിങ്ങളുടെ ട്രെയിൻ എവിടെ, ഏത് ട്രെയിനിലെയും സീറ്റുകൾ. സൗജന്യം. ആദ്യം ഒരു ചെറിയ പരസ്യം വരും. ആപ്പിൽ കാണാൻ കൂടുതൽ എളുപ്പമാണ്.</p>
-    </div>
-    <p class="check-hint"><b aria-hidden="true">&#8595;</b> താഴെ നിങ്ങളുടെ PNR അല്ലെങ്കിൽ ട്രെയിൻ നമ്പർ ടൈപ്പ് ചെയ്ത് ലൈവ് ഉത്തരം നേടുക <b aria-hidden="true">&#8595;</b></p>
-    <div class="check-card">
-      <div class="check-tabs" role="tablist" aria-label="എന്ത് പരിശോധിക്കണം">
-        <button role="tab" id="ck-t-pnr" aria-selected="true" aria-controls="ck-pnr" data-tab="pnr">PNR സ്റ്റാറ്റസ്</button>
-        <button role="tab" id="ck-t-live" aria-selected="false" aria-controls="ck-live" data-tab="live" tabindex="-1">ട്രെയിൻ ട്രാക്ക് ചെയ്യുക</button>
-        <button role="tab" id="ck-t-seats" aria-selected="false" aria-controls="ck-seats" data-tab="seats" tabindex="-1">സീറ്റുകൾ</button>
-      </div>
 
-      <div class="check-panel" id="ck-pnr" role="tabpanel" aria-labelledby="ck-t-pnr">
-        <form class="ck-form" id="ckPnrForm" novalidate>
-          <div class="field"><label for="ckPnr">10 അക്ക PNR</label>
-            <input id="ckPnr" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="e.g. 1234567890"></div>
-          <button class="btn btn-coral" type="submit">PNR പരിശോധിക്കുക</button>
-        </form>
-        <div class="ck-out" id="ckPnrOut" aria-live="polite"></div>
-      </div>
-
-      <div class="check-panel" id="ck-live" role="tabpanel" aria-labelledby="ck-t-live" hidden>
-        <form class="ck-form" id="ckLiveForm" novalidate>
-          <div class="field"><label for="ckTrain">ട്രെയിൻ നമ്പർ അല്ലെങ്കിൽ പേര്</label>
-            <input id="ckTrain" inputmode="search" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" placeholder="ഉദാ. 12301 അല്ലെങ്കിൽ രാജധാനി">
-            <div class="ck-tsug" id="ckTrainSug" role="listbox" aria-label="യോജിക്കുന്ന ട്രെയിനുകൾ"></div></div>
-          <div class="field"><label for="ckStart">ട്രെയിൻ ആദ്യ സ്റ്റേഷനിൽ നിന്ന് പുറപ്പെട്ടത്</label>
-            <select id="ckStart"><option value="0">ഇന്ന്</option><option value="1">ഇന്നലെ</option><option value="2">2 ദിവസം മുമ്പ്</option></select></div>
-          <button class="btn btn-coral" type="submit">ട്രെയിൻ ട്രാക്ക് ചെയ്യുക</button>
-        </form>
-        <div class="ck-out" id="ckLiveOut" aria-live="polite"></div>
-      </div>
-
-      <div class="check-panel" id="ck-seats" role="tabpanel" aria-labelledby="ck-t-seats" hidden>
-        <form class="ck-form ck-form-seats" id="ckSeatsForm" novalidate>
-          <div class="field"><label for="ckFrom">എവിടെ നിന്ന് (സ്റ്റേഷൻ കോഡ്)</label>
-            <input id="ckFrom" list="ckStations" autocomplete="off" maxlength="5" placeholder="ഉദാ. NDLS" style="text-transform:uppercase"></div>
-          <div class="field"><label for="ckTo">എവിടേക്ക് (സ്റ്റേഷൻ കോഡ്)</label>
-            <input id="ckTo" list="ckStations" autocomplete="off" maxlength="5" placeholder="ഉദാ. HWH" style="text-transform:uppercase"></div>
-          <div class="field"><label for="ckDate">തീയതി</label>
-            <input id="ckDate" type="date"></div>
-          <div class="field"><label for="ckQuota">ക്വോട്ട</label>
-            <select id="ckQuota"><option value="GN">ജനറൽ</option><option value="TQ">തത്കാൽ</option><option value="PT">പ്രീമിയം തത്കാൽ</option><option value="LD">സ്ത്രീകൾ</option><option value="SS">മുതിർന്ന പൗരൻ</option></select></div>
-          <button class="btn btn-coral" type="submit">ട്രെയിനുകൾ കണ്ടെത്തുക</button>
-        </form>
-        <datalist id="ckStations">
-          <option value="NDLS">ന്യൂ ഡൽഹി</option><option value="DLI">ഓൾഡ് ഡൽഹി</option><option value="NZM">ഹസ്രത്ത് നിസാമുദ്ദീൻ</option>
-          <option value="CSMT">മുംബൈ CSMT</option><option value="BCT">മുംബൈ സെൻട്രൽ</option><option value="LTT">ലോകമാന്യ തിലക് ടെർമിനസ്</option><option value="BDTS">ബാന്ദ്ര ടെർമിനസ്</option>
-          <option value="HWH">ഹൗറ</option><option value="SDAH">സിയാൽദ</option><option value="KOAA">കൊൽക്കത്ത</option>
-          <option value="MAS">ചെന്നൈ സെൻട്രൽ</option><option value="SBC">KSR ബെംഗളൂരു</option><option value="YPR">യശ്വന്ത്പൂർ</option>
-          <option value="SC">സെക്കന്ദരാബാദ്</option><option value="HYB">ഹൈദരാബാദ് ഡെക്കാൻ</option><option value="PUNE">പൂനെ</option>
-          <option value="ADI">അഹമ്മദാബാദ്</option><option value="JP">ജയ്പൂർ</option><option value="LKO">ലഖ്‌നൗ</option><option value="CNB">കാൺപൂർ സെൻട്രൽ</option>
-          <option value="PNBE">പട്ന</option><option value="GKP">ഗോരഖ്പൂർ</option><option value="BSB">വാരാണസി</option><option value="NJP">ന്യൂ ജൽപായ്ഗുരി</option>
-          <option value="GHY">ഗുവാഹത്തി</option><option value="DBRG">ദിബ്രുഗഢ്</option><option value="BBS">ഭുവനേശ്വർ</option><option value="PURI">പുരി</option>
-          <option value="TVC">തിരുവനന്തപുരം</option><option value="ERS">എറണാകുളം</option><option value="CBE">കോയമ്പത്തൂർ</option>
-          <option value="BPL">ഭോപ്പാൽ</option><option value="NGP">നാഗ്പൂർ</option><option value="ASR">അമൃത്സർ</option><option value="CDG">ചണ്ഡീഗഢ്</option>
-          <option value="DDN">ഡെറാഡൂൺ</option><option value="JAT">ജമ്മു താവി</option><option value="RNC">റാഞ്ചി</option><option value="MAO">മഡ്ഗാവ്</option>
-        </datalist>
-        <div class="ck-out" id="ckSeatsOut" aria-live="polite"></div>
-      </div>
-    </div>
-  </div>
-</section>
 
 <aside class="adslot" data-ad="a" aria-label="പരസ്യം"><span class="adlabel">പരസ്യം</span><div class="adbox"></div></aside>
 <section class="dark" id="features" aria-labelledby="dark-h">
