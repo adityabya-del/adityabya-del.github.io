@@ -8,7 +8,7 @@ Safe to run twice (marker <!--adsense-auto-->).
 import sys, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 MARK = '<!--adsense-auto-->'
-TAG = (MARK + '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8595461358711655" crossorigin="anonymous"></script>')
+TAG = (MARK + '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8595461358711655" data-overlays="bottom" crossorigin="anonymous"></script>')
 GO_OLD = "    var s = document.createElement('script'); s.async = true; s.crossOrigin = 'anonymous';\n    s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + ADS.CLIENT;\n    s.onload = function(){ used.forEach(function(){ try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {} }); };\n    document.head.appendChild(s);"
 GO_NEW = "    var push = function(){ used.forEach(function(){ try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {} }); };\n    if (document.querySelector('script[src*=\"pagead2.googlesyndication.com/pagead/js/adsbygoogle.js\"]')) { push(); return; }\n    var s = document.createElement('script'); s.async = true; s.crossOrigin = 'anonymous';\n    s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + ADS.CLIENT;\n    s.onload = push;\n    document.head.appendChild(s);"
 write = '--write' in sys.argv
